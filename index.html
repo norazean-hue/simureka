@@ -28,7 +28,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification Banner (No alert() used) -->
+  <!-- Toast Notification Banner (Tiada alert() digunakan) -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 flex items-center gap-3">
     <span id="toast-icon" class="text-teal-400 font-bold text-lg">✓</span>
     <p id="toast-msg" class="text-sm font-medium leading-snug"></p>
@@ -53,7 +53,7 @@
           <span id="live-response-badge" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-teal-200">
             Data Rekod Aktif: <strong id="total-records-count" class="text-white">0</strong> Responden
           </span>
-          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition shadow">
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition shadow">
             Cetak / Simpan PDF
           </button>
         </div>
@@ -61,19 +61,19 @@
 
       <!-- Navigation Tabs -->
       <nav class="mt-5 flex flex-wrap gap-2 border-t border-white/15 pt-4" aria-label="Navigasi Utama">
-        <button onclick="switchTab('panduan')" id="tab-panduan" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
-          1. Panduan & Jadual Pasangan
+        <button type="button" onclick="switchTab('panduan')" id="tab-panduan" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          1. Panduan &amp; Jadual Pasangan
         </button>
-        <button onclick="switchTab('kes')" id="tab-kes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
-          2. 8 Kajian Kes & Visual Rujukan
+        <button type="button" onclick="switchTab('kes')" id="tab-kes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          2. 8 Kajian Kes &amp; Visual Rujukan
         </button>
-        <button onclick="switchTab('borang')" id="tab-borang" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+        <button type="button" onclick="switchTab('borang')" id="tab-borang" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
           3. Borang Soal Selidik Digital
         </button>
-        <button onclick="switchTab('kalkulator')" id="tab-kalkulator" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
-          4. Kalkulator Analisis (Tahap 1 & 2)
+        <button type="button" onclick="switchTab('kalkulator')" id="tab-kalkulator" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          4. Kalkulator Analisis (Tahap 1, 2 &amp; 3)
         </button>
-        <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-200 hover:bg-white/10 transition ml-auto">
+        <button type="button" onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-200 hover:bg-white/10 transition ml-auto">
           5. Mod Pensyarah (Kemas Kini Data)
         </button>
       </nav>
@@ -143,7 +143,7 @@
         </div>
       </div>
 
-      <!-- Matriks 3 Tahap Inovasi SimuReka -->
+      <!-- Matriks 3 Tahap Inovasi SimuReka (Interactive Clickable Cards) -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
         <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Skalabiliti Kurikulum &amp; Sains Sosial</span>
         <h2 class="text-lg font-bold text-slate-900 mt-0.5 mb-1">Matriks Tiga Tahap Analisis Data SimuReka</h2>
@@ -314,13 +314,13 @@
             </select>
           </div>
           <div class="flex flex-wrap gap-2 no-print">
-            <button onclick="loadSampleDataForGroup()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition">
+            <button type="button" onclick="loadSampleDataForGroup()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition">
               + Muat Data Contoh (15 Responden)
             </button>
-            <button onclick="exportGroupCSV()" class="px-3.5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition">
+            <button type="button" onclick="exportGroupCSV()" class="px-3.5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition">
               Eksport CSV (SPSS / Excel)
             </button>
-            <button onclick="clearGroupResponses()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+            <button type="button" onclick="clearGroupResponses()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
               Set Semula Data Kumpulan
             </button>
           </div>
@@ -328,13 +328,13 @@
 
         <!-- Tier Sub-Navigation Tabs -->
         <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-200 no-print">
-          <button onclick="switchCalcTier(1)" id="tier-btn-1" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow transition">
+          <button type="button" onclick="switchCalcTier(1)" id="tier-btn-1" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow transition">
             Tahap 1: Asas (Peratusan &amp; Graf)
           </button>
-          <button onclick="switchCalcTier(2)" id="tier-btn-2" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <button type="button" onclick="switchCalcTier(2)" id="tier-btn-2" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
             Tahap 2: Pertengahan (Min, SD &amp; Silang Jantina)
           </button>
-          <button onclick="switchCalcTier(3)" id="tier-btn-3" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          <button type="button" onclick="switchCalcTier(3)" id="tier-btn-3" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
             Tahap 3: Lanjutan (Ujian-t, Korelasi r &amp; Triangulasi)
           </button>
         </div>
@@ -405,7 +405,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Penjana Draf Laporan Pelajar (Tahap 1)</span>
               <h3 class="text-lg font-bold text-slate-900">Rumusan Interpretasi Data &amp; Justifikasi Redesign</h3>
             </div>
-            <button onclick="copyReportText()" class="no-print px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold transition">
+            <button type="button" onclick="copyReportText()" class="no-print px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold transition">
               Salin Teks Laporan
             </button>
           </div>
@@ -528,7 +528,7 @@
               <span class="px-2.5 py-0.5 rounded-md bg-teal-700 text-white text-xs font-bold">TAHAP 3C: TRIANGULASI KAEDAH CAMPURAN</span>
               <h3 class="text-lg font-bold text-slate-900 mt-1">Paparan Bersama Kaedah Campuran (Mixed-Methods Joint Display)</h3>
             </div>
-            <button onclick="exportGroupCSV()" class="no-print px-3.5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition">
+            <button type="button" onclick="exportGroupCSV()" class="no-print px-3.5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition">
               Eksport CSV ke SPSS / JASP / Jamovi
             </button>
           </div>
@@ -562,7 +562,7 @@
         <p class="text-xs text-slate-600 mt-1 mb-5">Masukkan PIN keselamatan untuk mengemas kini kajian kes, skrip informan, atau menambah kumpulan baharu. (PIN Lalai: <strong>1234</strong>)</p>
         <div class="flex gap-2">
           <input type="password" id="admin-pin-input" placeholder="Masukkan PIN..." class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-center font-bold tracking-widest" onkeydown="if(event.key==='Enter') unlockAdminMode()" />
-          <button onclick="unlockAdminMode()" class="px-5 py-2.5 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-sm font-bold transition">
+          <button type="button" onclick="unlockAdminMode()" class="px-5 py-2.5 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-sm font-bold transition">
             Buka
           </button>
         </div>
@@ -579,14 +579,14 @@
               <p class="text-xs text-slate-600 mt-0.5">Simpan perubahan anda sebagai fail <code>.json</code> untuk dikongsi atau dimuat naik semula pada bila-bila masa.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="exportDatabaseJSON()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition">
+              <button type="button" onclick="exportDatabaseJSON()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition">
                 ⬇ Eksport Database (.JSON)
               </button>
               <label class="px-4 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-bold shadow transition cursor-pointer">
                 ⬆ Import Database (.JSON)
                 <input type="file" accept=".json" onchange="importDatabaseJSON(event)" class="hidden" />
               </label>
-              <button onclick="resetToDefaultDatabase()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+              <button type="button" onclick="resetToDefaultDatabase()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
                 Pulihkan Tetapan Asal
               </button>
             </div>
@@ -596,7 +596,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
             <span class="text-xs font-bold text-slate-700">Tukar PIN Pensyarah &amp; Skrip Informan:</span>
             <input type="text" id="new-pin-input" placeholder="PIN Baharu (cth: 2026)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold w-40" />
-            <button onclick="updateAdminPin()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition w-fit">
+            <button type="button" onclick="updateAdminPin()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition w-fit">
               Simpan PIN
             </button>
           </div>
@@ -613,7 +613,7 @@
               <select id="admin-case-select" onchange="loadCaseIntoEditor()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-slate-50">
                 <!-- Populated dynamically -->
               </select>
-              <button onclick="createNewCaseTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              <button type="button" onclick="createNewCaseTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
                 + Kumpulan Baharu
               </button>
             </div>
@@ -1079,26 +1079,31 @@
     // =========================================================================
     // 2. APPLICATION STATE & STORAGE MANAGEMENT
     // =========================================================================
-    const STORAGE_KEY_CASES = "simureka_cases_v2";
-    const STORAGE_KEY_RESPONSES = "simureka_responses_v2";
-    const STORAGE_KEY_PIN = "simureka_pin_v2";
+    const STORAGE_KEY_CASES = "simureka_cases_v3";
+    const STORAGE_KEY_RESPONSES = "simureka_responses_v3";
+    const STORAGE_KEY_PIN = "simureka_pin_v3";
 
     let appCases = [];
     let appResponses = [];
     let adminPin = "1234";
     let activeCaseIndex = 0;
     let activeCalcTier = 1;
-    let unlockedScripts = {}; // Track per-case script unlock
+    let unlockedScripts = {};
 
     function initApp() {
-      const savedCases = localStorage.getItem(STORAGE_KEY_CASES);
-      appCases = savedCases ? JSON.parse(savedCases) : JSON.parse(JSON.stringify(DEFAULT_CASES));
+      try {
+        const savedCases = localStorage.getItem(STORAGE_KEY_CASES);
+        appCases = savedCases ? JSON.parse(savedCases) : JSON.parse(JSON.stringify(DEFAULT_CASES));
 
-      const savedResponses = localStorage.getItem(STORAGE_KEY_RESPONSES);
-      appResponses = savedResponses ? JSON.parse(savedResponses) : [];
+        const savedResponses = localStorage.getItem(STORAGE_KEY_RESPONSES);
+        appResponses = savedResponses ? JSON.parse(savedResponses) : [];
 
-      const savedPin = localStorage.getItem(STORAGE_KEY_PIN);
-      if (savedPin) adminPin = savedPin;
+        const savedPin = localStorage.getItem(STORAGE_KEY_PIN);
+        if (savedPin) adminPin = savedPin;
+      } catch (err) {
+        appCases = JSON.parse(JSON.stringify(DEFAULT_CASES));
+        appResponses = [];
+      }
 
       updateTotalRecordsBadge();
       renderScheduleTable();
@@ -1111,22 +1116,64 @@
     }
 
     function saveCasesToStorage() {
-      localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(appCases));
+      try {
+        localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(appCases));
+      } catch (e) {}
     }
 
     function saveResponsesToStorage() {
-      localStorage.setItem(STORAGE_KEY_RESPONSES, JSON.stringify(appResponses));
+      try {
+        localStorage.setItem(STORAGE_KEY_RESPONSES, JSON.stringify(appResponses));
+      } catch (e) {}
       updateTotalRecordsBadge();
     }
 
     function updateTotalRecordsBadge() {
-      document.getElementById("total-records-count").textContent = appResponses.length;
+      const el = document.getElementById("total-records-count");
+      if (el) el.textContent = appResponses.length;
     }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toast-icon");
+      const msgEl = document.getElementById("toast-msg");
+      if (!toast || !icon || !msgEl) return;
+
+      icon.textContent = isError ? "⚠" : "✓";
+      icon.className = isError ? "text-amber-400 font-bold text-lg" : "text-teal-400 font-bold text-lg";
+      msgEl.textContent = msg;
+      toast.classList.remove("hidden");
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3500);
+    }
+
+    // =========================================================================
+    // 3. TAB & TIER NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ["panduan", "kes", "borang", "kalkulator", "admin"];
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const tabEl = document.getElementById(`tab-${t}`);
+        if (viewEl) viewEl.classList.add("hidden");
+        if (tabEl) tabEl.classList.remove("active");
+      });
+
+      const activeView = document.getElementById(`view-${tabName}`);
+      const activeTab = document.getElementById(`tab-${tabName}`);
+      if (activeView) activeView.classList.remove("hidden");
+      if (activeTab) activeTab.classList.add("active");
+
       if (tabName === "kalkulator") {
         renderCalculator();
         switchCalcTier(activeCalcTier);
       }
-      if (tabName === "kes") renderCaseDetail(activeCaseIndex);
+      if (tabName === "kes") {
+        renderCaseDetail(activeCaseIndex);
+      }
     }
 
     function openCalculatorTier(tierNum) {
@@ -1148,7 +1195,9 @@
           }
         }
       });
-      if (tierNum === 3) renderTier3Inferential();
+      if (tierNum === 3) {
+        renderTier3Inferential();
+      }
     }
 
     // =========================================================================
@@ -1156,6 +1205,7 @@
     // =========================================================================
     function renderScheduleTable() {
       const tbody = document.getElementById("schedule-table-body");
+      if (!tbody) return;
       tbody.innerHTML = appCases.map((c, idx) => `
         <tr class="hover:bg-slate-50 transition">
           <td class="p-3 font-bold text-[#1E3A5F]">${c.groupLabel}</td>
@@ -1165,7 +1215,7 @@
           </td>
           <td class="p-3 text-slate-700">${c.roleSection.roleCompany.split("(")[0].trim()}</td>
           <td class="p-3 text-center">
-            <button onclick="openCaseDirectly(${idx})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-teal-700 text-white text-xs font-semibold transition">
+            <button type="button" onclick="openCaseDirectly(${idx})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-teal-700 text-white text-xs font-semibold transition">
               Buka Set
             </button>
           </td>
@@ -1183,7 +1233,6 @@
     // =========================================================================
     function generateVisualSVG(c, panelType) {
       const type = c.visualTheme?.svgType || "generic";
-      // Generates crisp vector mockups representing the exact visual flaws described in each case
       if (panelType === "pkg") {
         if (type === "coffee") {
           return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-amber-50 border border-amber-200">
@@ -1285,7 +1334,6 @@
         </svg>`;
       }
 
-      // Corporate Identity (CI)
       return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-white border border-slate-200">
         <circle cx="120" cy="68" r="40" fill="${c.visualTheme.accent}" stroke="${c.visualTheme.primary}" stroke-width="3" stroke-dasharray="3 2"/>
         <circle cx="120" cy="68" r="26" fill="none" stroke="${c.visualTheme.secondary}" stroke-width="2"/>
@@ -1300,8 +1348,9 @@
     // =========================================================================
     function renderCaseSelectorPills() {
       const container = document.getElementById("case-selector-pills");
+      if (!container) return;
       container.innerHTML = appCases.map((c, idx) => `
-        <button onclick="renderCaseDetail(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition border ${
+        <button type="button" onclick="renderCaseDetail(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition border ${
           idx === activeCaseIndex
             ? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow"
             : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-teal-50 hover:border-teal-300"
@@ -1319,6 +1368,7 @@
       const isUnlocked = !!unlockedScripts[c.id];
 
       const container = document.getElementById("case-detail-container");
+      if (!container) return;
       container.innerHTML = `
         <!-- Company Profile Card -->
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
@@ -1331,7 +1381,7 @@
               <h2 class="text-2xl font-extrabold text-slate-900 mt-1">${c.companyName}</h2>
               <p class="text-xs text-slate-500 mt-0.5">Lokasi: ${c.location}</p>
             </div>
-            <button onclick="goToSurveyForGroup(${idx})" class="no-print px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition">
+            <button type="button" onclick="goToSurveyForGroup(${idx})" class="no-print px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition">
               Jawab Soal Selidik Syarikat Ini →
             </button>
           </div>
@@ -1406,12 +1456,12 @@
             ${!isUnlocked ? `
               <div class="flex items-center gap-2 no-print">
                 <input type="password" id="script-pin-${c.id}" placeholder="PIN (1234)" class="w-28 rounded-xl border border-amber-400 bg-white px-3 py-1.5 text-xs font-bold text-center" onkeydown="if(event.key==='Enter') unlockInformantScript('${c.id}')" />
-                <button onclick="unlockInformantScript('${c.id}')" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow transition">
+                <button type="button" onclick="unlockInformantScript('${c.id}')" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow transition">
                   Buka Skrip Informan Bahagian 3
                 </button>
               </div>
             ` : `
-              <button onclick="lockInformantScript('${c.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">
+              <button type="button" onclick="lockInformantScript('${c.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">
                 Kunci Semula Skrip
               </button>
             `}
@@ -1455,24 +1505,30 @@
     function goToSurveyForGroup(idx) {
       switchTab("borang");
       const select = document.getElementById("survey-target-group");
-      select.selectedIndex = idx;
-      updateSurveyQuestionsUI();
+      if (select) {
+        select.selectedIndex = idx;
+        updateSurveyQuestionsUI();
+      }
     }
 
     // =========================================================================
     // 7. DIGITAL SURVEY FORM (TAB 3)
     // =========================================================================
     function populateGroupDropdowns() {
-      const optionsHTML = appCases.map((c, idx) =>
+      const optionsHTML = appCases.map(c =>
         `<option value="${c.id}">${c.groupLabel} — ${c.companyName}</option>`
       ).join("");
 
-      document.getElementById("survey-target-group").innerHTML = optionsHTML;
-      document.getElementById("calc-group-select").innerHTML = optionsHTML;
+      const surveySelect = document.getElementById("survey-target-group");
+      const calcSelect = document.getElementById("calc-group-select");
+      if (surveySelect) surveySelect.innerHTML = optionsHTML;
+      if (calcSelect) calcSelect.innerHTML = optionsHTML;
     }
 
     function updateSurveyQuestionsUI() {
-      const groupId = document.getElementById("survey-target-group").value;
+      const selectEl = document.getElementById("survey-target-group");
+      if (!selectEl) return;
+      const groupId = selectEl.value;
       const c = appCases.find(item => item.id === groupId) || appCases[0];
       if (!c) return;
 
@@ -1544,8 +1600,6 @@
     // =========================================================================
     // 8. DATA ANALYSIS CALCULATOR — LEVEL 1, LEVEL 2 & LEVEL 3 (TAB 4)
     // =========================================================================
-    // 8. DATA ANALYSIS CALCULATOR — LEVEL 1 & LEVEL 2 (TAB 4)
-    // =========================================================================
     function loadSampleDataForGroup() {
       const groupId = document.getElementById("calc-group-select").value;
       const c = appCases.find(item => item.id === groupId);
@@ -1595,7 +1649,9 @@
     }
 
     function renderCalculator() {
-      const groupId = document.getElementById("calc-group-select").value;
+      const selectEl = document.getElementById("calc-group-select");
+      if (!selectEl) return;
+      const groupId = selectEl.value;
       const c = appCases.find(item => item.id === groupId) || appCases[0];
       if (!c) return;
 
@@ -1630,7 +1686,7 @@
         document.getElementById("kpi-critical-count").textContent = "0 / 6 Item";
         document.getElementById("kpi-overall-mean").textContent = "0.00";
         document.getElementById("kpi-audit-status").textContent = "Tiada Data Lagi";
-        l1Body.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Tiada data responden untuk kumpulan ini. Sila isi Borang Soal Selidik atau klik "+ Muat Data Contoh".</td></tr>`;
+        l1Body.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Tiada data responden untuk kumpulan ini. Sila isi Borang Soal Selidik atau klik "+ Muat Data Contoh (15 Responden)".</td></tr>`;
         barsContainer.innerHTML = "";
         l2Body.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">Menunggu kemasukan data responden...</td></tr>`;
         document.getElementById("auto-report-output").value = "Sila kumpulkan data soal selidik terlebih dahulu untuk menjana rumusan laporan automatik.";
@@ -1656,7 +1712,6 @@
         const neuPct = ((neuFreq / N) * 100).toFixed(1);
         const posPct = ((posFreq / N) * 100).toFixed(1);
 
-        // Level 2 stats
         const mean = scores.reduce((a, b) => a + b, 0) / N;
         totalMeanSum += mean;
         const variance = scores.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / (N > 1 ? N - 1 : 1);
@@ -1671,7 +1726,6 @@
           worstItem = { code: `B${idx + 1}`, text: itemText, negPct: parseFloat(negPct), negFreq, mean: mean.toFixed(2) };
         }
 
-        // Decision status
         let statusBadge = "";
         if (parseFloat(negPct) > 50) {
           criticalCount++;
@@ -1682,7 +1736,6 @@
           statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">BAIK (Kekalkan)</span>`;
         }
 
-        // Mean level
         let meanLevel = "Sederhana";
         let meanColor = "text-amber-700 font-bold";
         if (mean <= 2.33) { meanLevel = "Rendah (Negatif)"; meanColor = "text-rose-700 font-bold"; }
@@ -1735,7 +1788,6 @@
       barsContainer.innerHTML = barsHTML;
       l2Body.innerHTML = l2HTML;
 
-      // Generate structured BM academic report paragraph
       const reportText =
         `LAPORAN ANALISIS DATA & TRIANGULASI: ${c.companyName.toUpperCase()} (${c.groupLabel})\n` +
         `Jumlah Responden (N) = ${N} orang | Purata Skor Min Keseluruhan = ${overallMean} / 5.00\n\n` +
@@ -1748,11 +1800,9 @@
       renderTier3Inferential();
     }
 
-    // Statistical Helper: Two-tailed p-value approximation for Student's t-distribution
     function approxTwoTailedPValue(tAbs, df) {
       if (df <= 0 || isNaN(tAbs)) return 1.0;
       const x = df / (df + tAbs * tAbs);
-      // Regularized incomplete beta function approximation via continued fraction
       function betacf(a, b, xVal) {
         const MAXIT = 100;
         const EPS = 3e-7;
@@ -1799,7 +1849,9 @@
     }
 
     function renderTier3Inferential() {
-      const groupId = document.getElementById("calc-group-select").value;
+      const selectEl = document.getElementById("calc-group-select");
+      if (!selectEl) return;
+      const groupId = selectEl.value;
       const c = appCases.find(item => item.id === groupId) || appCases[0];
       if (!c) return;
 
@@ -1807,6 +1859,7 @@
       const ttestContainer = document.getElementById("ttest-results-container");
       const pearsonContainer = document.getElementById("pearson-results-container");
       const jointBody = document.getElementById("joint-display-body");
+      if (!ttestContainer || !pearsonContainer || !jointBody) return;
 
       if (records.length < 4) {
         const emptyMsg = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Sekurang-kurangnya <strong>4 orang responden</strong> (termasuk Lelaki dan Perempuan) diperlukan untuk menjalankan ujian statistik inferensi. Sila klik <strong>"+ Muat Data Contoh (15 Responden)"</strong> di atas untuk menguji pengiraan Tahap 3.</div>`;
@@ -1924,7 +1977,7 @@
         </div>
       `;
 
-      // 3. Mixed-Methods Joint Display (3 Dimensions: CI, Advertising, Packaging)
+      // 3. Mixed-Methods Joint Display
       const calcDim = (i1, i2) => {
         const s = records.flatMap(r => [r.scores[i1], r.scores[i2]]);
         const m = (s.reduce((a, b) => a + b, 0) / s.length).toFixed(2);
@@ -2007,20 +2060,25 @@
         return;
       }
       adminPin = newPin;
-      localStorage.setItem(STORAGE_KEY_PIN, adminPin);
+      try {
+        localStorage.setItem(STORAGE_KEY_PIN, adminPin);
+      } catch (e) {}
       document.getElementById("new-pin-input").value = "";
       showToast(`PIN baharu (${adminPin}) telah disimpan!`);
     }
 
     function populateAdminCaseSelect() {
       const select = document.getElementById("admin-case-select");
+      if (!select) return;
       select.innerHTML = appCases.map((c, idx) =>
         `<option value="${idx}">${c.groupLabel}: ${c.companyName}</option>`
       ).join("");
     }
 
     function loadCaseIntoEditor() {
-      const idx = parseInt(document.getElementById("admin-case-select").value, 10) || 0;
+      const select = document.getElementById("admin-case-select");
+      if (!select) return;
+      const idx = parseInt(select.value, 10) || 0;
       const c = appCases[idx];
       if (!c) return;
 
