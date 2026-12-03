@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimuReka — Kit Simulasi Penyelidikan Reka Bentuk Grafik Berasaskan Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tab-btn.active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #FFFFFF !important; }
+      .print-card { border: 1px solid #CBD5E1 !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-2xl border border-slate-700 flex items-center gap-3">
+    <span id="toast-icon" class="text-teal-400 font-bold text-lg">✓</span>
+    <p id="toast-msg" class="text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-[#1E3A5F] text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-600/30 border border-teal-400/40 text-teal-200 text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>Edisi Digital Interaktif • Akses Terbuka</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            SimuReka <span class="font-normal text-teal-300">| Kit Simulasi Penyelidikan Reka Bentuk Grafik</span>
+          </h1>
+          <p class="text-slate-200 text-sm mt-1">
+            Ekosistem Simulasi 360° Berasaskan Data (Tahap 1: Asas • Tahap 2: Pertengahan • Tahap 3: Lanjutan)
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="live-response-badge" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-medium text-teal-200">
+            Data Rekod Aktif: <strong id="total-records-count" class="text-white">0</strong> Responden
+          </span>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition shadow">
+            Cetak / Simpan PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-5 flex flex-wrap gap-2 border-t border-white/15 pt-4" aria-label="Navigasi Utama">
+        <button onclick="switchTab('panduan')" id="tab-panduan" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          1. Panduan & Jadual Pasangan
+        </button>
+        <button onclick="switchTab('kes')" id="tab-kes" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          2. 8 Kajian Kes & Visual Rujukan
+        </button>
+        <button onclick="switchTab('borang')" id="tab-borang" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          3. Borang Soal Selidik Digital
+        </button>
+        <button onclick="switchTab('kalkulator')" id="tab-kalkulator" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/10 transition">
+          4. Kalkulator Analisis (Tahap 1 & 2)
+        </button>
+        <button onclick="switchTab('admin')" id="tab-admin" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-200 hover:bg-white/10 transition ml-auto">
+          5. Mod Pensyarah (Kemas Kini Data)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: PANDUAN & JADUAL PASANGAN ==================== -->
+    <section id="view-panduan" class="space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">SOP Ekosistem Kajian 360 Darjah</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Aliran Pelaksanaan Simulasi di Dalam Kelas (2 Jam)</h2>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-teal-50 text-teal-800 text-xs font-semibold border border-teal-200">
+            Kaedah: Kuantitatif + Kualitatif + Triangulasi
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="w-8 h-8 rounded-lg bg-[#1E3A5F] text-white font-bold flex items-center justify-center text-sm mb-3">1</div>
+            <h3 class="font-bold text-slate-900 text-sm">Bahagian 1: Soal Selidik (Kuantitatif)</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Setiap kumpulan mempamerkan <strong>3 Visual Rujukan</strong> (<em>Packaging, Advertising, Corporate Identity</em>) syarikat kajian masing-masing dan mengedarkan pautan <strong>Borang Soal Selidik Digital</strong> kepada semua rakan kelas sebagai pengguna sasaran.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="w-8 h-8 rounded-lg bg-teal-700 text-white font-bold flex items-center justify-center text-sm mb-3">2</div>
+            <h3 class="font-bold text-slate-900 text-sm">Bahagian 2: Protokol Interview (Kualitatif)</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              2 orang wakil penyelidik bergerak menemu bual <strong>2 informan terpilih sahaja</strong> daripada kumpulan pasangan untuk mendalami kekangan bajet, cetakan, dan hala tuju penjenamaan semula syarikat.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-sm mb-3">3</div>
+            <h3 class="font-bold text-slate-900 text-sm">Bahagian 3: Watak Informan (Kawalan PIN)</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Setiap kumpulan memegang watak syarikat berbeza sebagai informan. Skrip jawapan dilindungi <strong>PIN Pensyarah (Default: 1234)</strong> dan hanya dibuka apabila sesi temu bual bermula.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jadual Padanan 4 Pasangan -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Jadual Induk Padanan Kumpulan (4 Pasangan Saling Bertukar)</h2>
+        <p class="text-xs text-slate-500 mb-4">Pusingan 1 (15 Minit): Kumpulan Ganjil menemu bual Genap • Pusingan 2 (15 Minit): Kumpulan Genap menemu bual Ganjil.</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#1E3A5F] text-white">
+                <th class="p-3 font-semibold">Kumpulan</th>
+                <th class="p-3 font-semibold">Syarikat yang Dikaji (Bhg 1 &amp; 2)</th>
+                <th class="p-3 font-semibold text-center">Informan Dicari</th>
+                <th class="p-3 font-semibold">Watak Syarikat Sendiri (Bhg 3)</th>
+                <th class="p-3 font-semibold text-center">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body" class="divide-y divide-slate-200">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Matriks 3 Tahap Inovasi SimuReka -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Skalabiliti Kurikulum &amp; Sains Sosial</span>
+        <h2 class="text-lg font-bold text-slate-900 mt-0.5 mb-4">Matriks Tiga Tahap Analisis Data SimuReka</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-xl border-2 border-teal-600 bg-teal-50/40 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-teal-700 text-white text-xs font-bold">TAHAP 1: ASAS</span>
+              <span class="text-xs font-semibold text-teal-800">Diploma / Sijil</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Statistik Deskriptif Peratusan</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>Pengiraan <strong>Kekerapan (f)</strong> dan <strong>Peratusan (%)</strong> bagi setiap item.</li>
+              <li>Penggabungan Skala Likert: Tidak Setuju (1–2), Neutral (3), Setuju (4–5).</li>
+              <li>Penentuan status automatik: <strong>Kritikal (&gt;50% Tidak Setuju)</strong> untuk tindakan <em>redesign</em>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-bold">TAHAP 2: PERTENGAHAN</span>
+              <span class="text-xs font-semibold text-slate-600">Diploma Akhir / Degree</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Kecenderungan Memusat &amp; Jadual Silang</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>Pengiraan <strong>Skor Min (Mean)</strong> dan <strong>Sisihan Piawai (SD)</strong>.</li>
+              <li>Julat interpretasi: Rendah (1.00–2.33), Sederhana (2.34–3.66), Tinggi (3.67–5.00).</li>
+              <li><strong>Cross-Tabulation</strong> perbezaan skor mengikut jantina serta pengekodan tema kualitatif.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-xs font-bold">TAHAP 3: LANJUTAN</span>
+              <span class="text-xs font-semibold text-slate-600">Sains Sosial / Pascasiswazah</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mb-2">Statistik Inferensi &amp; Hipotesis</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>Eksport data mentah CSV ke perisian <strong>SPSS / JASP / Jamovi</strong>.</li>
+              <li>Pengujian hipotesis menggunakan <strong>Ujian-t (T-Test)</strong>, <strong>ANOVA</strong>, dan <strong>Korelasi Pearson (r)</strong>.</li>
+              <li>Triangulasi kaedah campuran (<em>Mixed-Methods Joint Display</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 8 KAJIAN KES & VISUAL RUJUKAN ==================== -->
+    <section id="view-kes" class="hidden space-y-6">
+      <!-- Group Selector Pills -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 no-print">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Set Kumpulan untuk Dipaparkan:</label>
+        <div id="case-selector-pills" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Active Case Study Container -->
+      <div id="case-detail-container" class="space-y-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BORANG SOAL SELIDIK DIGITAL ==================== -->
+    <section id="view-borang" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 max-w-3xl mx-auto">
+        <div class="border-b border-slate-200 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Bahagian 1 • Pengumpulan Data Kuantitatif</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-1">Borang Soal Selidik Penilaian Reka Bentuk</h2>
+          <p class="text-xs text-slate-600 mt-1">Sila pilih kumpulan syarikat yang sedang dinilai, teliti 3 visual rujukan mereka, dan lengkapkan penilaian di bawah.</p>
+        </div>
+
+        <form id="digital-survey-form" onsubmit="submitSurvey(event)" class="space-y-6">
+          <!-- Target Group Selection -->
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
+            <label for="survey-target-group" class="block text-sm font-bold text-teal-950 mb-1.5">
+              Pilih Syarikat / Kumpulan yang Dinilai:
+            </label>
+            <select id="survey-target-group" onchange="updateSurveyQuestionsUI()" class="w-full rounded-xl border border-teal-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <!-- Section A: Demografi -->
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-[#1E3A5F] border-b border-slate-200 pb-2 mb-4">Bahagian A: Profil Demografi Responden</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">A1. Jantina</label>
+                <select id="demo-gender" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <option value="Lelaki">Lelaki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">A2. Kumpulan Umur</label>
+                <select id="demo-age" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <option value="18–20 tahun">18–20 tahun</option>
+                  <option value="21–23 tahun">21–23 tahun</option>
+                  <option value="24 tahun ke atas">24 tahun ke atas</option>
+                </select>
+              </div>
+              <div>
+                <label id="label-demo-freq" class="block text-xs font-semibold text-slate-700 mb-1">A3. Kekerapan Penggunaan / Pembelian</label>
+                <select id="demo-freq" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <!-- Dynamic options -->
+                </select>
+              </div>
+              <div>
+                <label id="label-demo-factor" class="block text-xs font-semibold text-slate-700 mb-1">A4. Faktor Utama Pilihan</label>
+                <select id="demo-factor" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <!-- Dynamic options -->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section B: Likert Items -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-2 mb-4 gap-1">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-[#1E3A5F]">Bahagian B: Penilaian Visual (Skala Likert 1 – 5)</h3>
+              <span class="text-xs text-slate-500">1 = Sangat Tidak Setuju • 5 = Sangat Setuju</span>
+            </div>
+            <div id="survey-likert-container" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">Data akan terus disimpan ke dalam Kalkulator Analisis Data kumpulan berkenaan.</p>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-bold text-sm shadow-md transition">
+              Hantar Jawapan Soal Selidik
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KALKULATOR ANALISIS DATA (TAHAP 1 & 2) ==================== -->
+    <section id="view-kalkulator" class="hidden space-y-6">
+      <!-- Control Header -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 print-card">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label for="calc-group-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Pilih Kumpulan untuk Dianalisis:</label>
+            <select id="calc-group-select" onchange="renderCalculator()" class="w-full sm:w-96 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="loadSampleDataForGroup()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition">
+              + Muat Data Contoh (15 Responden)
+            </button>
+            <button onclick="exportGroupCSV()" class="px-3.5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition">
+              Eksport CSV (SPSS / Excel)
+            </button>
+            <button onclick="clearGroupResponses()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+              Set Semula Data Kumpulan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 print-card">
+          <span class="text-xs font-semibold text-slate-500">Jumlah Responden (N)</span>
+          <p id="kpi-total-n" class="text-2xl font-extrabold text-[#1E3A5F] mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 print-card">
+          <span class="text-xs font-semibold text-slate-500">Isu Kritikal (&gt;50% Tidak Setuju)</span>
+          <p id="kpi-critical-count" class="text-2xl font-extrabold text-rose-600 mt-1">0 / 6 Item</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 print-card">
+          <span class="text-xs font-semibold text-slate-500">Purata Skor Min Keseluruhan</span>
+          <p id="kpi-overall-mean" class="text-2xl font-extrabold text-teal-700 mt-1">0.00</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 print-card">
+          <span class="text-xs font-semibold text-slate-500">Status Audit Visual</span>
+          <p id="kpi-audit-status" class="text-sm font-bold text-slate-700 mt-2">Tiada Data</p>
+        </div>
+      </div>
+
+      <!-- Tahap 1: Jadual Peratusan & Status + Graf -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold">TAHAP 1: ASAS (DIPLOMA)</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Jadual Kekerapan (f), Peratusan (%) &amp; Graf Perbandingan</h3>
+          </div>
+          <p class="text-xs text-slate-500">Formula: (f ÷ N) × 100</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="p-2.5">Kod</th>
+                <th class="p-2.5">Item Penilaian Reka Bentuk</th>
+                <th class="p-2.5 text-center bg-rose-900/60">Tidak Setuju (1–2)<br>f (%)</th>
+                <th class="p-2.5 text-center bg-amber-900/60">Neutral (3)<br>f (%)</th>
+                <th class="p-2.5 text-center bg-emerald-900/60">Setuju (4–5)<br>f (%)</th>
+                <th class="p-2.5 text-center">Status Keputusan</th>
+              </tr>
+            </thead>
+            <tbody id="calc-level1-body" class="divide-y divide-slate-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Visual Horizontal Stacked Bar Chart -->
+        <div class="pt-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Visualisasi Taburan Peratusan Setiap Item (Merah = Tidak Setuju | Kuning = Neutral | Hijau = Setuju)</h4>
+          <div id="calc-visual-bars" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahap 2: Min, Sisihan Piawai & Cross-Tabulation -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <span class="px-2.5 py-0.5 rounded-md bg-[#1E3A5F] text-white text-xs font-bold">TAHAP 2: PERTENGAHAN</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Analisis Skor Min, Sisihan Piawai (SD) &amp; Silang Jantina (Cross-Tab)</h3>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#1E3A5F] text-white">
+                <th class="p-2.5">Kod</th>
+                <th class="p-2.5">Dimensi &amp; Item</th>
+                <th class="p-2.5 text-center">Skor Min</th>
+                <th class="p-2.5 text-center">Sisihan Piawai (SD)</th>
+                <th class="p-2.5 text-center">Tahap Persepsi</th>
+                <th class="p-2.5 text-center">Min Lelaki</th>
+                <th class="p-2.5 text-center">Min Perempuan</th>
+              </tr>
+            </thead>
+            <tbody id="calc-level2-body" class="divide-y divide-slate-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Auto-Generated Bahasa Melayu Report Template -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Penjana Draf Laporan Pelajar</span>
+            <h3 class="text-lg font-bold text-slate-900">Rumusan Interpretasi Data &amp; Triangulasi Automatik</h3>
+          </div>
+          <button onclick="copyReportText()" class="no-print px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold transition">
+            Salin Teks Laporan
+          </button>
+        </div>
+        <textarea id="auto-report-output" rows="7" readonly class="w-full rounded-xl bg-slate-50 border border-slate-300 p-4 text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MOD PENSYARAH (KEMAS KINI & TAMBAH KES) ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <!-- PIN Gate -->
+      <div id="admin-pin-gate" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 max-w-md mx-auto text-center">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-4 text-xl font-bold">
+          🔒
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Akses Mod Pensyarah</h2>
+        <p class="text-xs text-slate-600 mt-1 mb-5">Masukkan PIN keselamatan untuk mengemas kini kajian kes, skrip informan, atau menambah kumpulan baharu. (PIN Lalai: <strong>1234</strong>)</p>
+        <div class="flex gap-2">
+          <input type="password" id="admin-pin-input" placeholder="Masukkan PIN..." class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-center font-bold tracking-widest" onkeydown="if(event.key==='Enter') unlockAdminMode()" />
+          <button onclick="unlockAdminMode()" class="px-5 py-2.5 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-sm font-bold transition">
+            Buka
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Admin Panel -->
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <!-- Backup, Restore & PIN Settings -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Pengurusan Pangkalan Data SimuReka</span>
+              <h2 class="text-xl font-bold text-slate-900">Eksport, Import &amp; Kemas Kini Berterusan</h2>
+              <p class="text-xs text-slate-600 mt-0.5">Simpan perubahan anda sebagai fail <code>.json</code> untuk dikongsi atau dimuat naik semula pada bila-bila masa.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportDatabaseJSON()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition">
+                ⬇ Eksport Database (.JSON)
+              </button>
+              <label class="px-4 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-bold shadow transition cursor-pointer">
+                ⬆ Import Database (.JSON)
+                <input type="file" accept=".json" onchange="importDatabaseJSON(event)" class="hidden" />
+              </label>
+              <button onclick="resetToDefaultDatabase()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">
+                Pulihkan Tetapan Asal
+              </button>
+            </div>
+          </div>
+
+          <!-- Change PIN -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-700">Tukar PIN Pensyarah &amp; Skrip Informan:</span>
+            <input type="text" id="new-pin-input" placeholder="PIN Baharu (cth: 2026)" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold w-40" />
+            <button onclick="updateAdminPin()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700 transition w-fit">
+              Simpan PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Edit Existing Case / Add New Case -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Sunting Kajian Kes Sedia Ada atau Tambah Kumpulan Baharu</h3>
+              <p class="text-xs text-slate-500">Perubahan akan terus dikemas kini secara langsung di semua tab aplikasi ini.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="admin-case-select" onchange="loadCaseIntoEditor()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-slate-50">
+                <!-- Populated dynamically -->
+              </select>
+              <button onclick="createNewCaseTemplate()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                + Kumpulan Baharu
+              </button>
+            </div>
+          </div>
+
+          <form id="admin-case-form" onsubmit="saveCaseChanges(event)" class="space-y-4">
+            <input type="hidden" id="edit-case-index" />
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Label Kumpulan</label>
+                <input type="text" id="edit-group-label" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Syarikat yang Dikaji</label>
+                <input type="text" id="edit-company-name" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi &amp; Sektor</label>
+                <input type="text" id="edit-location" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Pasangan Temu Bual (Informan Dicari)</label>
+                <input type="text" id="edit-partner-group" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sasaran Pasaran Baharu</label>
+                <input type="text" id="edit-target-market" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Latar Belakang Operasi Syarikat</label>
+              <textarea id="edit-operation" rows="2" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <!-- 3 Visual Audit Flaws -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div>
+                <label class="block text-xs font-bold text-teal-800 mb-1">Figure 1: Kelemahan Packaging</label>
+                <textarea id="edit-flaw-pkg" rows="3" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-teal-800 mb-1">Figure 2: Kelemahan Advertising</label>
+                <textarea id="edit-flaw-adv" rows="3" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-teal-800 mb-1">Figure 3: Kelemahan Corporate Identity</label>
+                <textarea id="edit-flaw-ci" rows="3" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              </div>
+            </div>
+
+            <!-- 6 Survey Items -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">6 Item Soal Selidik Skala Likert (B1 – B6)</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input type="text" id="edit-b1" placeholder="B1 (CI)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-b2" placeholder="B2 (CI)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-b3" placeholder="B3 (Advertising)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-b4" placeholder="B4 (Advertising)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-b5" placeholder="B5 (Packaging)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-b6" placeholder="B6 (Packaging)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <!-- 3 Interview Questions -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">3 Soalan Protokol Interview (Bahagian 2)</label>
+              <div class="space-y-2">
+                <input type="text" id="edit-q1" placeholder="Soalan 1 (CI)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-q2" placeholder="Soalan 2 (Advertising)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <input type="text" id="edit-q3" placeholder="Soalan 3 (Packaging)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <!-- Bahagian 3 Informant Role -->
+            <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200 space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800">Bahagian 3: Watak Syarikat Sendiri &amp; Skrip Informan</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Watak Syarikat Sendiri</label>
+                  <input type="text" id="edit-role-company" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Peranan Informan 1 &amp; 2</label>
+                  <input type="text" id="edit-role-actors" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                </div>
+              </div>
+              <textarea id="edit-ans-1" rows="2" placeholder="Jawapan Informan 1 (CI)" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"></textarea>
+              <textarea id="edit-ans-2" rows="2" placeholder="Jawapan Informan 2 (Advertising)" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"></textarea>
+              <textarea id="edit-ans-3" rows="2" placeholder="Jawapan Informan 3 (Packaging)" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold shadow transition">
+                Simpan &amp; Kemas Kini Kes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10 text-center text-xs text-slate-500">
+    SimuReka: Kit Simulasi Penyelidikan Reka Bentuk Grafik &amp; Sains Sosial Berasaskan Data • Edisi Digital Terbuka
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT MASTER DATABASE (8 COMPLETE CASE STUDIES)
+    // =========================================================================
+    const DEFAULT_CASES = [
+      {
+        id: "K1",
+        groupLabel: "Kumpulan 1",
+        companyName: "Kopi Klasik Muadzam (KKM)",
+        location: "Kuantan & Muadzam Shah, Pahang",
+        partnerGroup: "Kumpulan 2",
+        operation: "Kedai kopi tradisional tempatan sejak 12 tahun lalu. Menjual serbuk kopi panggang tempatan dan minuman kopi bancuhan tradisional.",
+        targetMarket: "Golongan pelajar IPT dan pekerja muda yang gemar budaya kafe moden tetapi mengekalkan cita rasa kopi tempatan.",
+        flaws: {
+          pkg: "Pek plastik lutsinar nipis dengan pelekat label kertas biasa yang mudah kembang dan berkedut apabila terkena wap air.",
+          adv: "Poster promosi menu gelap dan sesak dengan teks senarai harga kecil tanpa fotografi produk yang menyelerakan.",
+          ci: "Logo cawan kopi klip-art lama berwarna coklat gelap dengan tipografi berangkai yang sukar dibaca dari jauh."
+        },
+        visualTheme: { primary: "#4A2C2A", secondary: "#D97706", accent: "#FEF3C7", svgType: "coffee" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan membeli minuman kopi dalam seminggu",
+          freqOptions: ["1–2 kali", "3–4 kali", "5 kali ke atas"],
+          factorLabel: "A4. Faktor utama memilih jenama kopi tempatan",
+          factorOptions: ["Reka bentuk pembungkusan", "Harga mampu milik", "Rasa asli"]
+        },
+        items: [
+          "(Corporate Identity) Logo Kopi Klasik Muadzam kelihatan moden dan mudah diingati oleh golongan muda.",
+          "(Corporate Identity) Tipografi dan warna logo sesuai diaplikasikan pada cawan kopi dan papan tanda kafe.",
+          "(Advertising) Poster menu dan iklan promosi kopi mudah dibaca dan menarik selera pelanggan.",
+          "(Advertising) Gaya visual promosi jenama ini berjaya bersaing dengan jenama kafe moden di pasaran.",
+          "(Packaging) Pembungkusan serbuk kopi kelihatan kemas, tahan lasak dan menjamin kesegaran produk.",
+          "(Packaging) Maklumat produk dan reka letak label pada bungkusan kelihatan profesional dan meyakinkan."
+        ],
+        interview: [
+          "(Corporate Identity): Bagaimanakah syarikat mahu mengekalkan elemen warisan klasik dalam logo baharu tanpa kelihatan ketinggalan zaman?",
+          "(Advertising): Apakah pendekatan visual iklan yang paling sesuai untuk menarik pelajar datang ke kedai atau memesan secara dalam talian?",
+          "(Packaging): Apakah kekangan kos dan spesifikasi material pembungkusan serbuk kopi yang perlu diambil kira oleh pereka grafik?"
+        ],
+        roleSection: {
+          roleCompany: "AuraBotanika Skincare (Ditemu bual oleh Kumpulan 2)",
+          actors: "Informan 1: Pengasas AuraBotanika (4 tahun) | Informan 2: Pengurus Pemasaran (2 tahun)",
+          answers: [
+            "Logo daun hijau tua kami sekarang terlalu rumit dengan garisan halus. Apabila dicetak pada botol serum kecil 15ml, garisan daun pecah dan kabur. Kami mahukan logo simbolik minimalis dengan tona hijau semula jadi lembut.",
+            "Iklan media sosial kami sebelum ini dipenuhi perenggan teks kebaikan bahan aktif yang panjang sehingga pengguna melangkau hantaran. Kami perlukan visual infografik ringkas 3 poin utama sahaja.",
+            "Kotak pembungkusan sedia ada tidak mempunyai hierarki maklumat jelas dan label botol mudah tertanggal apabila basah. Kami mahu kotak eco-kraft kemas dengan label kalis air."
+          ]
+        }
+      },
+      {
+        id: "K2",
+        groupLabel: "Kumpulan 2",
+        companyName: "AuraBotanika Skincare",
+        location: "Muadzam Shah, Pahang",
+        partnerGroup: "Kumpulan 1",
+        operation: "Ditubuhkan sejak 4 tahun lalu. Pengeluar produk penjagaan wajah berasaskan ekstrak tumbuhan semula jadi (pencuci muka, serum, dan pelembap).",
+        targetMarket: "Pelajar IPT dan golongan belia yang mengutamakan produk penjagaan kulit mesra alam, selamat, dan mampu milik.",
+        flaws: {
+          pkg: "Kotak pembungkusan sarat dengan teks penerangan padat di bahagian hadapan manakala label botol mudah tertanggal apabila basah.",
+          adv: "Poster promosi digital dipenuhi perenggan tulisan panjang mengenai bahan aktif tanpa hierarki visual yang jelas.",
+          ci: "Logo ilustrasi daun berjalur halus terlalu rumit hingga pecah dan kabur apabila dicetak pada botol bersaiz kecil."
+        },
+        visualTheme: { primary: "#166534", secondary: "#86EFAC", accent: "#F0FDF4", svgType: "skincare" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan membeli produk penjagaan wajah dalam 3 bulan",
+          freqOptions: ["1 kali", "2 kali", "3 kali ke atas"],
+          factorLabel: "A4. Elemen paling mempengaruhi kepercayaan terhadap skincare",
+          factorOptions: ["Reka bentuk kotak & label", "Harga", "Ulasan pengguna"]
+        },
+        items: [
+          "(Corporate Identity) Logo AuraBotanika berjaya menampilkan imej semula jadi dan bersih.",
+          "(Corporate Identity) Reka bentuk simbol daun pada logo kelihatan jelas walaupun bersaiz kecil.",
+          "(Advertising) Poster iklan media sosial AuraBotanika mudah difahami tanpa perlu membaca teks panjang.",
+          "(Advertising) Susun atur dan pemilihan warna iklan berjaya menarik perhatian pengguna muda.",
+          "(Packaging) Reka bentuk kotak dan botol produk kelihatan selamat, higienik, dan setanding jenama farmasi.",
+          "(Packaging) Maklumat fungsi produk pada bahagian hadapan kotak disusun dengan kemas dan teratur."
+        ],
+        interview: [
+          "(Corporate Identity): Apakah masalah teknikal yang dihadapi pada logo sedia ada apabila diaplikasikan pada botol serum bersaiz kecil?",
+          "(Advertising): Bagaimanakah cara menyampaikan kebaikan bahan aktif semula jadi dalam iklan digital agar tidak membosankan pelajar?",
+          "(Packaging): Apakah penambahbaikan struktur dan reka letak label kotak yang diperlukan untuk meningkatkan keyakinan pembeli baharu?"
+        ],
+        roleSection: {
+          roleCompany: "Kopi Klasik Muadzam (Ditemu bual oleh Kumpulan 1)",
+          actors: "Informan 1: Pemilik KKM (12 tahun) | Informan 2: Pengurus Operasi (3 tahun)",
+          answers: [
+            "Pelanggan pelajar menyangka kedai kami hanya untuk orang veteran kerana logo lama guna klip-art cawan kopi coklat gelap. Kami mahu logo gaya lencana (badge) moden warna hitam kopi, krim, dan emas.",
+            "Poster menu kami sebelum ini menyenaraikan puluhan nama minuman dalam tulisan kecil. Kami mahu poster promosi menonjolkan 3 minuman signature berserta harga set kombo pelajar.",
+            "Plastik lutsinar nipis dengan pelekat kertas biasa sekarang nampak murah dan mudah masuk angin. Kami perlukan standing pouch kedap udara (zip-lock) kertas kraf dengan maklumat tahap panggang."
+          ]
+        }
+      },
+      {
+        id: "K3",
+        groupLabel: "Kumpulan 3",
+        companyName: "Velox Activewear",
+        location: "Kuantan & Temerloh, Pahang",
+        partnerGroup: "Kumpulan 4",
+        operation: "Jenama pakaian sukan tempatan yang beroperasi sejak 3 tahun lalu. Menghasilkan jersi larian, baju-T latihan, dan seluar trek mikrofiber.",
+        targetMarket: "Kelab sukan pelajar politeknik/universiti serta komuniti larian belia di seluruh Pantai Timur.",
+        flaws: {
+          pkg: "Jersi hanya dilipat dalam plastik lutsinar kosong tanpa sebarang tag gantung (hang tag) maklumat teknologi fabrik.",
+          adv: "Poster promosi menggunakan gambar studio statik dengan latar belakang kelabu suram dan tipografi kaku.",
+          ci: "Logo huruf 'V' condong kelihatan terlalu generik dan mirip jenama sukan antarabangsa sedia ada."
+        },
+        visualTheme: { primary: "#1E293B", secondary: "#84CC16", accent: "#F1F5F9", svgType: "sport" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan bersukan atau beriadah dalam seminggu",
+          freqOptions: ["1–2 kali", "3–4 kali", "5 kali ke atas"],
+          factorLabel: "A4. Faktor utama memilih jenama pakaian sukan tempatan",
+          factorOptions: ["Reka bentuk & logo bergaya", "Keselesaan fabrik", "Harga"]
+        },
+        items: [
+          "(Corporate Identity) Logo Velox Activewear mempunyai identiti tersendiri dan tidak meniru jenama lain.",
+          "(Corporate Identity) Simbol logo kelihatan dinamik dan sesuai dicetak pada dada jersi sukan.",
+          "(Advertising) Poster iklan Velox berjaya membangkitkan semangat kesukanan dan gaya hidup aktif.",
+          "(Advertising) Tipografi dan pencahayaan dalam visual promosi kelihatan bertenaga dan moden.",
+          "(Packaging) Pembungkusan pakaian sukan ini kelihatan kemas dan eksklusif apabila diterima pelanggan.",
+          "(Packaging) Tag gantung (hang tag) dan label menerangkan kelebihan fabrik penyerap peluh dengan jelas."
+        ],
+        interview: [
+          "(Corporate Identity): Bagaimanakah syarikat mahu membina simbol logo baharu yang ikonik dan asli supaya tidak dikaitkan dengan jenama luar?",
+          "(Advertising): Apakah konsep fotografi dan susun atur poster yang paling berkesan untuk memikat kelab sukan pelajar?",
+          "(Packaging): Apakah elemen grafik yang diperlukan pada bungkusan penghantaran dan hang tag bagi meningkatkan nilai jenama?"
+        ],
+        roleSection: {
+          roleCompany: "Kerepek Rangup Tok Wan (Ditemu bual oleh Kumpulan 4)",
+          actors: "Informan 1: Pengusaha Kerepek Tok Wan (10 tahun) | Informan 2: Pengurus Pemasaran (2 tahun)",
+          answers: [
+            "Logo karikatur wajah orang tua pelbagai warna itu mahal untuk dicetak dan berserabut apabila dikecilkan. Kami mahu logo ringkas gabungan tipografi tebal mesra dan ikon daun pisang dalam 2 warna utama.",
+            "Poster promosi WhatsApp kami penuh tulisan merah dan kuning terang yang menyakitkan mata. Kami perlukan poster digital ceria, bersih, dan menonjolkan kerangupan produk sebagai snek pelajar.",
+            "Balang plastik tutup merah dengan pelekat kertas mudah berminyak. Kami mahu pek berdiri (standing pouch) berzip kalis minyak dengan tingkap lutsinar dan label tahap kepedasan."
+          ]
+        }
+      },
+      {
+        id: "K4",
+        groupLabel: "Kumpulan 4",
+        companyName: "Kerepek Rangup Tok Wan",
+        location: "Temerloh & Maran, Pahang",
+        partnerGroup: "Kumpulan 3",
+        operation: "Perusahaan makanan ringan IKS sejak 10 tahun lalu (kerepek pisang tanduk, ubi pedas basah, dan maruku).",
+        targetMarket: "Pelajar IPT dan pengguna muda yang mencari snek tempatan berkualiti di kedai serbaneka moden serta platform e-dagang.",
+        flaws: {
+          pkg: "Balang plastik bertutup merah biasa dengan pelekat label kertas yang mudah menyerap kesan minyak dan luntur.",
+          adv: "Poster promosi digital berwarna merah/kuning terang yang sarat dengan tulisan besar tanpa susun atur grid.",
+          ci: "Logo ilustrasi karikatur wajah orang tua terlalu sarat perincian dan mahal dicetak pada pelbagai saiz label."
+        },
+        visualTheme: { primary: "#B91C1C", secondary: "#FACC15", accent: "#FEF2F2", svgType: "snack" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan membeli makanan ringan (snek) dalam seminggu",
+          freqOptions: ["1–2 kali", "3–4 kali", "5 kali ke atas"],
+          factorLabel: "A4. Faktor utama membeli snek tempatan di kedai serbaneka",
+          factorOptions: ["Reka bentuk bungkusan menarik", "Harga", "Perisa"]
+        },
+        items: [
+          "(Corporate Identity) Logo Kerepek Rangup Tok Wan kelihatan kemas, moden, dan mudah dikenali.",
+          "(Corporate Identity) Ilustrasi dan tipografi pada logo sesuai dengan citarasa pengguna muda masa kini.",
+          "(Advertising) Poster iklan media sosial jenama ini kelihatan teratur dan tidak menyakitkan mata.",
+          "(Advertising) Gambar produk dan maklumat perisa dalam iklan berjaya menarik minat untuk membeli.",
+          "(Packaging) Pembungkusan balang plastik dan label kertas sedia ada kelihatan bersih serta tahan minyak.",
+          "(Packaging) Reka bentuk bungkusan produk ini setanding dengan jenama snek komersial di pasar raya."
+        ],
+        interview: [
+          "(Corporate Identity): Bagaimanakah syarikat mahu meringkaskan identiti logo supaya menjimatkan kos cetakan tanpa menghilangkan elemen tradisional?",
+          "(Advertising): Apakah gaya visual poster iklan yang diperlukan untuk mempromosikan snek ini sebagai teman ulang kaji pelajar?",
+          "(Packaging): Apakah jenis pembungkusan baharu dan maklumat pemakanan yang perlu diutamakan bagi menembusi kedai serbaneka?"
+        ],
+        roleSection: {
+          roleCompany: "Velox Activewear (Ditemu bual oleh Kumpulan 3)",
+          actors: "Informan 1: Pengurus Jenama Velox (3 tahun) | Informan 2: Pereka Produk (2 tahun)",
+          answers: [
+            "Logo huruf 'V' condong kami sering ditegur pelanggan kerana terlalu mirip jenama antarabangsa. Kami mahu monogram geometrik asli melambangkan kelajuan dengan warna hitam arang dan hijau limau elektrik.",
+            "Gambar studio statik berlatar kelabu membuatkan jersi nampak kaku. Kami mahu fotografi aksi luar (outdoor action shots) dengan tipografi dinamik serta infografik ringkas fabrik quick-dry.",
+            "Kami mahu menggantikan plastik lutsinar kosong kepada beg plastik matte berzip (frosted zip-lock bag) bercetak logo berserta hang tag berlapis dua yang menerangkan teknologi mikrofiber."
+          ]
+        }
+      },
+      {
+        id: "K5",
+        groupLabel: "Kumpulan 5",
+        companyName: "VoltGear Tech",
+        location: "Kuantan, Pahang",
+        partnerGroup: "Kumpulan 6",
+        operation: "Ditubuhkan sejak 3 tahun lalu. Syarikat pengeluar aksesori gajet tempatan (powerbank, kabel pengecas pantas, dan penyesuai kuasa).",
+        targetMarket: "Pelajar IPT dan pengguna muda yang mementingkan kelajuan pengecasan serta keselamatan peranti pintar.",
+        flaws: {
+          pkg: "Kotak putih kosong terlalu mirip produk OEM generik dan dipenuhi ikon spesifikasi teknikal kecil yang mengelirukan.",
+          adv: "Poster iklan sarat dengan rajah litar elektronik rumit dan jargon teknikal yang sukar difahami pengguna awam.",
+          ci: "Logo ikon kilat biru dalam bulatan dengan tipografi biasa kurang menonjolkan keaslian identiti jenama."
+        },
+        visualTheme: { primary: "#1D4ED8", secondary: "#38BDF8", accent: "#EFF6FF", svgType: "tech" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan membeli aksesori telefon pintar dalam setahun",
+          freqOptions: ["1–2 kali", "3–4 kali", "5 kali ke atas"],
+          factorLabel: "A4. Ciri utama yang dilihat pada kotak aksesori gajet",
+          factorOptions: ["Gambar produk", "Ikon spesifikasi (Watt/mAh)", "Jenama"]
+        },
+        items: [
+          "(Corporate Identity) Logo VoltGear kelihatan futuristik dan selari dengan imej syarikat teknologi.",
+          "(Corporate Identity) Identiti visual VoltGear mempunyai keunikan tersendiri dan tidak meniru jenama gajet lain.",
+          "(Advertising) Infografik dalam iklan media sosial VoltGear menerangkan kelebihan teknikal produk dengan jelas.",
+          "(Advertising) Gaya visual iklan VoltGear berjaya menarik minat golongan pelajar dan pengguna muda.",
+          "(Packaging) Reka bentuk ikonografi (simbol pengecasan pantas, jaminan) pada kotak mudah difahami.",
+          "(Packaging) Reka letak (layout) kotak pembungkusan kelihatan kemas dan meyakinkan tentang keselamatan produk."
+        ],
+        interview: [
+          "(Corporate Identity): Bagaimanakah syarikat mahu membina identiti visual yang menonjolkan keselamatan dan ketahanan tanpa meniru pesaing?",
+          "(Advertising): Bagaimanakah cara menterjemahkan spesifikasi teknikal rumit kepada visual iklan yang ringkas dan memikat pelajar?",
+          "(Packaging): Sejauh manakah penggunaan ikonografi tersusun pada kotak membantu mengurangkan kekeliruan pelanggan di kedai?"
+        ],
+        roleSection: {
+          roleCompany: "KilatExpress Delivery (Ditemu bual oleh Kumpulan 6)",
+          actors: "Informan 1: Pengurus Operasi KilatExpress (2 tahun) | Informan 2: Eksekutif Penjenamaan (1 tahun)",
+          answers: [
+            "Gabungan warna merah dan kuning menyebabkan pelanggan keliru dengan syarikat kurier pesaing utama. Untuk penjenamaan semula, kami mahu kombinasi warna biru elektrik dan jingga berserta ikon dinamik.",
+            "Poster kadar harga kami sebelum ini penuh dengan jadual berat dan zon penghantaran yang panjang lebar. Kami mahu visual iklan ringkas memaparkan kadar rata (flat rate) dalam masa 5 saat.",
+            "Ruang menampal waybill pada plastik kurier dan kotak terlalu sempit manakala simbol 'Fragile' terlalu kecil. Kami mahu kotak putih khusus untuk waybill dan ikon pengendalian bersaiz besar."
+          ]
+        }
+      },
+      {
+        id: "K6",
+        groupLabel: "Kumpulan 6",
+        companyName: "KilatExpress Delivery",
+        location: "Muadzam Shah & Kuantan, Pahang",
+        partnerGroup: "Kumpulan 5",
+        operation: "Ditubuhkan sejak 2 tahun lalu. Perkhidmatan kurier tempatan dengan kadar penghantaran mesra peniaga kecil dan pelajar.",
+        targetMarket: "Peniaga dalam talian (online sellers) dan pelajar IPT yang kerap menghantar serta menerima bungkusan.",
+        flaws: {
+          pkg: "Plastik kurier (flyer bag) dan kotak mempunyai ruang alamat (waybill) sempit serta simbol amaran Fragile terlalu kecil.",
+          adv: "Poster promosi kadar harga berwarna merah/kuning terlalu sarat dengan jadual berat dan zon yang mengelirukan.",
+          ci: "Logo kotak bersayap berwarna merah terang dan kuning terlalu menyerupai syarikat kurier gergasi di pasaran."
+        },
+        visualTheme: { primary: "#DC2626", secondary: "#F59E0B", accent: "#FFFBEB", svgType: "courier" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan menerima atau menghantar bungkusan dalam sebulan",
+          freqOptions: ["1–3 kali", "4–6 kali", "7 kali ke atas"],
+          factorLabel: "A4. Aspek paling penting bagi perkhidmatan kurier",
+          factorOptions: ["Kepantasan", "Keselamatan bungkusan", "Harga penghantaran"]
+        },
+        items: [
+          "(Corporate Identity) Logo dan warna korporat KilatExpress mudah dibezakan daripada syarikat kurier pesaing.",
+          "(Corporate Identity) Reka bentuk logo kotak bersayap kelihatan profesional dan meyakinkan.",
+          "(Advertising) Poster promosi kadar harga penghantaran mudah difahami dalam masa kurang daripada 5 saat.",
+          "(Advertising) Susun atur iklan digital KilatExpress kelihatan kemas dan menarik perhatian pengguna muda.",
+          "(Packaging) Plastik kurier (flyer bag) dan kotak KilatExpress mempunyai ruang alamat yang luas dan jelas.",
+          "(Packaging) Simbol amaran (seperti Fragile / Keep Dry) pada kotak penghantaran mudah dilihat."
+        ],
+        interview: [
+          "(Corporate Identity): Bagaimanakah syarikat merancang menjenamakan semula warna dan identiti visual supaya tidak dikelirukan dengan pesaing?",
+          "(Advertising): Apakah pendekatan visual iklan yang paling sesuai untuk menarik peniaga dalam talian menggunakan perkhidmatan ini?",
+          "(Packaging): Apakah penambahbaikan grafik pada plastik kurier dan kotak bagi mengurangkan risiko bungkusan rosak?"
+        ],
+        roleSection: {
+          roleCompany: "VoltGear Tech (Ditemu bual oleh Kumpulan 5)",
+          actors: "Informan 1: Ketua Produk VoltGear Tech (3 tahun) | Informan 2: Jurutera Pemasaran (1 tahun)",
+          answers: [
+            "Logo ikon kilat biru dalam bulatan kami nampak seperti produk OEM tanpa jenama. Kami mahu simbol monogram huruf V dan G yang kukuh menggunakan warna kelabu gelap (gunmetal) dan hijau neon.",
+            "Iklan kami gagal menarik perhatian pelajar kerana penuh dengan rajah litar elektronik membosankan. Kami mahu infografik perbandingan visual ringkas seperti 'Cas 50% dalam 30 minit'.",
+            "Ikon pada kotak putih kami berselerak. Pereka perlu menyusun semula 3 hingga 4 ikon utama (Kapasiti 20,000mAh, Fast Charge 35W, dan Jaminan 2 Tahun) dengan saiz jelas di hadapan kotak."
+          ]
+        }
+      },
+      {
+        id: "K7",
+        groupLabel: "Kumpulan 7",
+        companyName: "Warisan Batik Pahang",
+        location: "Pekan & Kuantan, Pahang",
+        partnerGroup: "Kumpulan 8",
+        operation: "Ditubuhkan sejak 8 tahun lalu. Bengkel kraf tangan dan fesyen batik tempatan (pakaian, beg tote, dan cenderamata batik lukis tangan).",
+        targetMarket: "Generasi muda dan pelajar IPT untuk menjadikan produk batik (beg tote, lanyard, kemeja kasual) sebagai gaya harian moden.",
+        flaws: {
+          pkg: "Beg tote batik hanya dibalut kertas kraf coklat kosong tanpa cetakan jenama serta pelekat harga tulisan tangan.",
+          adv: "Poster promosi menggunakan susun atur kolaj kain gelap yang sesak dan tipografi formal yang kaku.",
+          ci: "Logo jata (crest) merah hati mempunyai ukiran bunga batik terlalu halus dan sarat, menyukarkan cetakan label tenun kecil."
+        },
+        visualTheme: { primary: "#881337", secondary: "#D4AF37", accent: "#FFF1F2", svgType: "batik" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan membeli atau memakai produk bermotifkan batik",
+          freqOptions: ["Tidak pernah", "Acara rasmi sahaja", "Kerap (gaya harian)"],
+          factorLabel: "A4. Faktor utama pelajar berminat membeli produk batik moden",
+          factorOptions: ["Reka bentuk grafik moden", "Harga mampu milik", "Pembungkusan eksklusif"]
+        },
+        items: [
+          "(Corporate Identity) Logo Warisan Batik Pahang kelihatan kontemporari dan sesuai dengan citarasa belia.",
+          "(Corporate Identity) Motif dan tipografi logo mudah dikenali apabila dicetak pada label kecil pakaian/beg.",
+          "(Advertising) Poster iklan media sosial jenama ini berjaya menampilkan batik sebagai fesyen kasual yang bergaya.",
+          "(Advertising) Pemilihan warna dan susun atur iklan kelihatan segar serta menarik perhatian golongan muda.",
+          "(Packaging) Pembungkusan kertas coklat kosong dengan pelekat tulisan tangan kelihatan kemas dan eksklusif.",
+          "(Packaging) Reka bentuk pembungkusan produk ini sesuai dijadikan hadiah atau cenderamata korporat."
+        ],
+        interview: [
+          "(Corporate Identity): Apakah cabaran teknikal terhadap logo jata batik sedia ada apabila dicetak pada label tenun kecil?",
+          "(Advertising): Bagaimanakah pendekatan visual iklan untuk mengubah tanggapan bahawa batik hanya sesuai untuk acara rasmi?",
+          "(Packaging): Apakah penambahbaikan reka bentuk pembungkusan agar produk batik lebih menarik dijadikan hadiah?"
+        ],
+        roleSection: {
+          roleCompany: "Rimba Eco-Resort Rompin (Ditemu bual oleh Kumpulan 8)",
+          actors: "Informan 1: Pengurus Rimba Eco-Resort (5 tahun) | Informan 2: Eksekutif Komunikasi (2 tahun)",
+          answers: [
+            "Apabila kami mencetak logo gradasi pelangi pada baju-T staf dan papan tanda kayu, warna gradasinya pecah dan kos cetakan meningkat. Kami mahu logo vektor ringkas dua warna bumi (hijau hutan dan coklat kayu).",
+            "Brosur lama kami menyumbat terlalu banyak gambar kecil hingga pemandangan hutan nampak pudar. Kami mahu poster menggunakan satu gambar utama (hero image) besar berserta ikonografi aktiviti.",
+            "Penggunaan botol plastik pakai buang kecil di dalam bilik bercanggah dengan prinsip eko kami. Kami mahu kotak kertas kitar semula bercetak dakwat soya dan peta panduan infografik bersih."
+          ]
+        }
+      },
+      {
+        id: "K8",
+        groupLabel: "Kumpulan 8",
+        companyName: "Rimba Eco-Resort Rompin",
+        location: "Endau-Rompin, Pahang",
+        partnerGroup: "Kumpulan 7",
+        operation: "Ditubuhkan sejak 5 tahun lalu berhampiran Taman Negeri Endau-Rompin. Pusat peranginan eko-pelancongan dan aktiviti alam semula jadi.",
+        targetMarket: "Pengunjung belia serta program team building pelajar politeknik dan universiti yang mengutamakan kelestarian alam.",
+        flaws: {
+          pkg: "Kit alu-aluan (pek mandian bilik) menggunakan botol plastik pakai buang kecil manakala peta resort dilipat sesak.",
+          adv: "Brosur promosi dipenuhi terlalu banyak gambar kecil yang sesak serta warna cetakan yang pudar.",
+          ci: "Logo resort menggunakan terlalu banyak warna gradasi pelangi rumit yang sukar dan mahal dicetak pada papan tanda kayu."
+        },
+        visualTheme: { primary: "#065F46", secondary: "#10B981", accent: "#ECFDF5", svgType: "resort" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan bercuti / berkelah dalam setahun",
+          freqOptions: ["1–2 kali", "3–4 kali", "5 kali ke atas"],
+          factorLabel: "A4. Bahan promosi pelancongan paling mempengaruhi keputusan",
+          factorOptions: ["Video pendek (Reels/TikTok)", "Poster/Brosur", "Laman Web"]
+        },
+        items: [
+          "(Corporate Identity) Logo Rimba Eco-Resort berjaya menggambarkan suasana ketenangan dan kelestarian alam.",
+          "(Corporate Identity) Penggunaan warna gradasi pada logo kelihatan kemas dan sesuai untuk pelbagai media cetakan.",
+          "(Advertising) Susun atur gambar dan teks pada brosur promosi pelancongan kelihatan seimbang dan tidak sesak.",
+          "(Advertising) Visual promosi resort ini memberikan gambaran yang menarik tentang aktiviti yang ditawarkan.",
+          "(Packaging) Reka bentuk kit alu-aluan (welcome kit / pek mandian) di bilik resort kelihatan mesra alam dan menarik.",
+          "(Packaging) Peta panduan dan risalah aktiviti yang disediakan mudah dibaca dan difahami oleh pelancong."
+        ],
+        interview: [
+          "(Corporate Identity): Apakah masalah yang timbul apabila logo bergradasi penuh dicetak pada cenderamata dan papan tanda kayu?",
+          "(Advertising): Apakah elemen visual paling berkesan untuk mempromosikan pakej percutian pelajar pada musim cuti?",
+          "(Packaging): Apakah konsep reka bentuk baharu bagi welcome kit (sabun, syampu, dan peta) untuk menyokong kempen sifar plastik?"
+        ],
+        roleSection: {
+          roleCompany: "Warisan Batik Pahang (Ditemu bual oleh Kumpulan 7)",
+          actors: "Informan 1: Kurator & Pengasas Warisan Batik (8 tahun) | Informan 2: Pengurus Rekaan (2 tahun)",
+          answers: [
+            "Logo jata merah hati dengan ukiran bunga batik halus itu berselirat apabila dijahit pada label tenun kecil (woven label) beg tote. Kami perlukan logo minimalis dengan ikon batik geometrik moden.",
+            "Poster iklan kami sebelum ini penuh dengan kolaj kain gelap dan tulisan formal. Untuk media sosial, kami mahu fotografi gaya hidup (lifestyle) cerah menunjukkan pelajar memakai beg tote batik ke kampus.",
+            "Kami hanya membalut beg tote dengan kertas coklat kosong dan pelekat harga tulisan tangan. Kami mahu pembalut kertas (belly band) bercetak motif batik moden lengkap dengan kod QR kisah pembuat batik."
+          ]
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY_CASES = "simureka_cases_v2";
+    const STORAGE_KEY_RESPONSES = "simureka_responses_v2";
+    const STORAGE_KEY_PIN = "simureka_pin_v2";
+
+    let appCases = [];
+    let appResponses = [];
+    let adminPin = "1234";
+    let activeCaseIndex = 0;
+    let unlockedScripts = {}; // Track per-case script unlock
+
+    function initApp() {
+      const savedCases = localStorage.getItem(STORAGE_KEY_CASES);
+      appCases = savedCases ? JSON.parse(savedCases) : JSON.parse(JSON.stringify(DEFAULT_CASES));
+
+      const savedResponses = localStorage.getItem(STORAGE_KEY_RESPONSES);
+      appResponses = savedResponses ? JSON.parse(savedResponses) : [];
+
+      const savedPin = localStorage.getItem(STORAGE_KEY_PIN);
+      if (savedPin) adminPin = savedPin;
+
+      updateTotalRecordsBadge();
+      renderScheduleTable();
+      renderCaseSelectorPills();
+      renderCaseDetail(0);
+      populateGroupDropdowns();
+      updateSurveyQuestionsUI();
+      renderCalculator();
+      populateAdminCaseSelect();
+    }
+
+    function saveCasesToStorage() {
+      localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(appCases));
+    }
+
+    function saveResponsesToStorage() {
+      localStorage.setItem(STORAGE_KEY_RESPONSES, JSON.stringify(appResponses));
+      updateTotalRecordsBadge();
+    }
+
+    function updateTotalRecordsBadge() {
+      document.getElementById("total-records-count").textContent = appResponses.length;
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toast-icon");
+      const msgEl = document.getElementById("toast-msg");
+      icon.textContent = isError ? "⚠" : "✓";
+      icon.className = isError ? "text-amber-400 font-bold text-lg" : "text-teal-400 font-bold text-lg";
+      msgEl.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
+    // =========================================================================
+    // 3. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ["panduan", "kes", "borang", "kalkulator", "admin"];
+      tabs.forEach(t => {
+        document.getElementById(`view-${t}`).classList.add("hidden");
+        document.getElementById(`tab-${t}`).classList.remove("active");
+      });
+      document.getElementById(`view-${tabName}`).classList.remove("hidden");
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+
+      if (tabName === "kalkulator") renderCalculator();
+      if (tabName === "kes") renderCaseDetail(activeCaseIndex);
+    }
+
+    // =========================================================================
+    // 4. RENDER SCHEDULE TABLE (TAB 1)
+    // =========================================================================
+    function renderScheduleTable() {
+      const tbody = document.getElementById("schedule-table-body");
+      tbody.innerHTML = appCases.map((c, idx) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="p-3 font-bold text-[#1E3A5F]">${c.groupLabel}</td>
+          <td class="p-3 font-semibold text-slate-900">${c.companyName}</td>
+          <td class="p-3 text-center">
+            <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 font-bold text-xs border border-teal-200">${c.partnerGroup}</span>
+          </td>
+          <td class="p-3 text-slate-700">${c.roleSection.roleCompany.split("(")[0].trim()}</td>
+          <td class="p-3 text-center">
+            <button onclick="openCaseDirectly(${idx})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-teal-700 text-white text-xs font-semibold transition">
+              Buka Set
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openCaseDirectly(idx) {
+      activeCaseIndex = idx;
+      switchTab("kes");
+    }
+
+    // =========================================================================
+    // 5. VISUAL SVG GENERATOR FOR FLAWED AUDIT ARTIFACTS (TAB 2)
+    // =========================================================================
+    function generateVisualSVG(c, panelType) {
+      const type = c.visualTheme?.svgType || "generic";
+      // Generates crisp vector mockups representing the exact visual flaws described in each case
+      if (panelType === "pkg") {
+        if (type === "coffee") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-amber-50 border border-amber-200">
+            <rect x="65" y="15" width="110" height="130" rx="6" fill="#D6C7B2" stroke="#78350F" stroke-width="2" stroke-dasharray="4 2"/>
+            <path d="M75 40 Q120 55 165 38" stroke="#92400E" fill="none" stroke-width="1.5"/>
+            <rect x="82" y="55" width="76" height="52" rx="2" fill="#FFFBEB" stroke="#B45309" transform="rotate(-3 120 80)"/>
+            <text x="120" y="76" text-anchor="middle" font-size="9" font-weight="bold" fill="#451A03">KOPI KLASIK</text>
+            <text x="120" y="88" text-anchor="middle" font-size="7" fill="#78350F">Pelekat Kertas Kedut</text>
+            <text x="120" y="100" text-anchor="middle" font-size="6" fill="#B91C1C">Plastik Lutsinar Nipis</text>
+          </svg>`;
+        }
+        if (type === "skincare") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-emerald-50 border border-emerald-200">
+            <rect x="45" y="20" width="68" height="120" rx="3" fill="#D1FAE5" stroke="#065F46" stroke-width="1.5"/>
+            <text x="79" y="38" text-anchor="middle" font-size="7" font-weight="bold" fill="#064E3B">AuraBotanika</text>
+            <line x1="53" y1="48" x2="105" y2="48" stroke="#047857" stroke-width="2"/>
+            <line x1="53" y1="55" x2="105" y2="55" stroke="#047857" stroke-width="2"/>
+            <line x1="53" y1="62" x2="105" y2="62" stroke="#047857" stroke-width="2"/>
+            <line x1="53" y1="69" x2="105" y2="69" stroke="#047857" stroke-width="2"/>
+            <text x="79" y="85" text-anchor="middle" font-size="6" fill="#B91C1C">Teks Terlalu Padat</text>
+            <rect x="135" y="45" width="42" height="95" rx="6" fill="#78350F"/>
+            <rect x="148" y="25" width="16" height="20" fill="#1E293B"/>
+            <path d="M138 72 L174 72 L170 120 L138 115 Z" fill="#FFFFFF" stroke="#94A3B8"/>
+            <text x="156" y="96" text-anchor="middle" font-size="6" fill="#DC2626">Label Tanggal</text>
+          </svg>`;
+        }
+        if (type === "sport") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-slate-100 border border-slate-200">
+            <rect x="55" y="18" width="130" height="124" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+            <path d="M80 42 L100 32 L140 32 L160 42 L152 62 L142 56 L142 125 L98 125 L98 56 L88 62 Z" fill="#1E293B"/>
+            <line x1="60" y1="25" x2="180" y2="135" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+            <text x="120" y="85" text-anchor="middle" font-size="8" font-weight="bold" fill="#94A3B8">PLASTIK KOSONG</text>
+            <text x="120" y="97" text-anchor="middle" font-size="7" fill="#F87171">Tiada Hang Tag</text>
+          </svg>`;
+        }
+        if (type === "snack") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-red-50 border border-red-200">
+            <rect x="75" y="34" width="90" height="110" rx="10" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+            <rect x="72" y="18" width="96" height="18" rx="4" fill="#DC2626"/>
+            <rect x="86" y="56" width="68" height="58" fill="#FEF3C7" stroke="#B45309"/>
+            <circle cx="142" cy="102" r="10" fill="#F59E0B" opacity="0.45"/>
+            <text x="120" y="78" text-anchor="middle" font-size="8" font-weight="bold" fill="#78350F">KEREPEK TOK WAN</text>
+            <text x="120" y="92" text-anchor="middle" font-size="6.5" fill="#B91C1C">Label Kertas Berminyak</text>
+          </svg>`;
+        }
+        if (type === "tech") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-blue-50 border border-blue-200">
+            <rect x="70" y="20" width="100" height="120" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+            <text x="120" y="42" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E293B">VoltGear Box</text>
+            <g fill="#64748B" font-size="7" text-anchor="middle">
+              <text x="90" y="65">⚡</text><text x="110" y="65">🔌</text><text x="130" y="65">🔋</text><text x="150" y="65">⚙️</text>
+              <text x="90" y="82">📶</text><text x="110" y="82">🛡️</text><text x="130" y="82">♻️</text><text x="150" y="82">CE</text>
+              <text x="90" y="99">USB</text><text x="110" y="99">35W</text><text x="130" y="99">RoHS</text><text x="150" y="99">FC</text>
+            </g>
+            <text x="120" y="124" text-anchor="middle" font-size="6.5" fill="#DC2626">Ikon Kecil &amp; Berselerak</text>
+          </svg>`;
+        }
+        if (type === "courier") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-amber-50 border border-amber-200">
+            <rect x="45" y="25" width="75" height="110" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+            <rect x="55" y="42" width="55" height="26" fill="#FFFFFF" stroke="#DC2626" stroke-dasharray="2 2"/>
+            <text x="82" y="57" text-anchor="middle" font-size="6" fill="#DC2626">Waybill Sempit</text>
+            <rect x="132" y="55" width="68" height="75" fill="#D97706" stroke="#78350F"/>
+            <rect x="175" y="112" width="12" height="12" fill="#DC2626"/>
+            <text x="166" y="90" text-anchor="middle" font-size="7" font-weight="bold" fill="#FFFFFF">KOTAK</text>
+            <text x="166" y="102" text-anchor="middle" font-size="5.5" fill="#FEF3C7">Ikon Fragile Kecil</text>
+          </svg>`;
+        }
+        if (type === "batik") {
+          return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-rose-50 border border-rose-200">
+            <path d="M95 35 C95 15, 145 15, 145 35" fill="none" stroke="#92400E" stroke-width="4"/>
+            <rect x="75" y="35" width="90" height="108" rx="3" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+            <rect x="95" y="72" width="50" height="28" fill="#FFFFFF" transform="rotate(-6 120 86)"/>
+            <text x="120" y="89" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E3A8A">RM 65</text>
+            <text x="120" y="126" text-anchor="middle" font-size="6.5" fill="#FEF3C7">Kertas Kraf Kosong</text>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-emerald-50 border border-emerald-200">
+          <rect x="45" y="45" width="24" height="75" rx="4" fill="#93C5FD" stroke="#1D4ED8"/>
+          <rect x="76" y="55" width="22" height="65" rx="4" fill="#93C5FD" stroke="#1D4ED8"/>
+          <rect x="112" y="25" width="85" height="105" fill="#FEFCE8" stroke="#65A30D"/>
+          <text x="154" y="45" text-anchor="middle" font-size="7" font-weight="bold" fill="#365314">PETA RESORT</text>
+          <path d="M122 60 L185 75 L130 95 L185 110" stroke="#65A30D" fill="none" stroke-width="1.5"/>
+          <text x="154" y="122" text-anchor="middle" font-size="6" fill="#DC2626">Botol Plastik &amp; Peta Sesak</text>
+        </svg>`;
+      }
+
+      if (panelType === "adv") {
+        return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-slate-900 border border-slate-700">
+          <rect x="55" y="12" width="130" height="136" rx="3" fill="${c.visualTheme.primary}" stroke="#CBD5E1" stroke-width="1.5"/>
+          <text x="120" y="32" text-anchor="middle" font-size="9" font-weight="bold" fill="#FFFFFF">${c.companyName.substring(0, 18)}</text>
+          <rect x="68" y="42" width="104" height="8" fill="#FFFFFF" opacity="0.25"/>
+          <rect x="68" y="55" width="104" height="8" fill="#FFFFFF" opacity="0.25"/>
+          <rect x="68" y="68" width="104" height="8" fill="#FFFFFF" opacity="0.25"/>
+          <rect x="68" y="81" width="104" height="8" fill="#FFFFFF" opacity="0.25"/>
+          <rect x="68" y="94" width="104" height="8" fill="#FFFFFF" opacity="0.25"/>
+          <rect x="75" y="112" width="90" height="22" rx="3" fill="${c.visualTheme.secondary}"/>
+          <text x="120" y="126" text-anchor="middle" font-size="7" font-weight="bold" fill="#0F172A">SUSUN ATUR SESAK</text>
+        </svg>`;
+      }
+
+      // Corporate Identity (CI)
+      return `<svg viewBox="0 0 240 160" class="w-full h-36 rounded-lg bg-white border border-slate-200">
+        <circle cx="120" cy="68" r="40" fill="${c.visualTheme.accent}" stroke="${c.visualTheme.primary}" stroke-width="3" stroke-dasharray="3 2"/>
+        <circle cx="120" cy="68" r="26" fill="none" stroke="${c.visualTheme.secondary}" stroke-width="2"/>
+        <text x="120" y="72" text-anchor="middle" font-size="11" font-weight="extrabold" fill="${c.visualTheme.primary}">${c.id}</text>
+        <text x="120" y="126" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0F172A">${c.companyName}</text>
+        <text x="120" y="140" text-anchor="middle" font-size="7" fill="#DC2626">Audit Identiti Korporat Semasa</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 6. RENDER CASE STUDIES & PIN-PROTECTED INFORMANT SCRIPT (TAB 2)
+    // =========================================================================
+    function renderCaseSelectorPills() {
+      const container = document.getElementById("case-selector-pills");
+      container.innerHTML = appCases.map((c, idx) => `
+        <button onclick="renderCaseDetail(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition border ${
+          idx === activeCaseIndex
+            ? "bg-[#1E3A5F] text-white border-[#1E3A5F] shadow"
+            : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-teal-50 hover:border-teal-300"
+        }">
+          ${c.groupLabel}: ${c.companyName.split("(")[0].trim()}
+        </button>
+      `).join("");
+    }
+
+    function renderCaseDetail(idx) {
+      activeCaseIndex = idx;
+      renderCaseSelectorPills();
+      const c = appCases[idx];
+      if (!c) return;
+      const isUnlocked = !!unlockedScripts[c.id];
+
+      const container = document.getElementById("case-detail-container");
+      container.innerHTML = `
+        <!-- Company Profile Card -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-bold">${c.groupLabel}</span>
+                <span class="text-xs font-semibold text-teal-700">Pasangan Temu Bual: ${c.groupLabel} ↔ ${c.partnerGroup}</span>
+              </div>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1">${c.companyName}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Lokasi: ${c.location}</p>
+            </div>
+            <button onclick="goToSurveyForGroup(${idx})" class="no-print px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold shadow transition">
+              Jawab Soal Selidik Syarikat Ini →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-bold text-slate-900 block mb-1">Latar Belakang &amp; Operasi:</span>
+              <p class="text-slate-700 leading-relaxed">${c.operation}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-200">
+              <span class="font-bold text-teal-950 block mb-1">Sasaran Pasaran Baharu:</span>
+              <p class="text-slate-700 leading-relaxed">${c.targetMarket}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Visual Audit Cards -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+          <h3 class="text-base font-bold text-slate-900 mb-1">Lembaran Audit Visual Rujukan (Artifak Bermasalah)</h3>
+          <p class="text-xs text-slate-500 mb-4">Pelajar perlu meneliti kelemahan ketiga-tiga panel di bawah sebelum menjawab soal selidik dan merangka cadangan <em>redesign</em>.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 flex flex-col">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-2">Figure 1: Packaging</span>
+              ${generateVisualSVG(c, "pkg")}
+              <p class="text-xs text-slate-700 mt-3 leading-relaxed"><strong>Isu Dikesan:</strong> ${c.flaws.pkg}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 flex flex-col">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-2">Figure 2: Advertising</span>
+              ${generateVisualSVG(c, "adv")}
+              <p class="text-xs text-slate-700 mt-3 leading-relaxed"><strong>Isu Dikesan:</strong> ${c.flaws.adv}</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/60 flex flex-col">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-2">Figure 3: Corporate Identity</span>
+              ${generateVisualSVG(c, "ci")}
+              <p class="text-xs text-slate-700 mt-3 leading-relaxed"><strong>Isu Dikesan:</strong> ${c.flaws.ci}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bahagian 1 & Bahagian 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Bahagian 1 • Instrumen Kuantitatif</span>
+            <h3 class="text-base font-bold text-slate-900 mt-0.5 mb-3">Item Soal Selidik Skala Likert (1–5)</h3>
+            <ul class="space-y-2 text-xs text-slate-700">
+              ${c.items.map((item, i) => `
+                <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                  <strong class="text-[#1E3A5F]">B${i + 1}:</strong> ${item}
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Bahagian 2 • Instrumen Kualitatif</span>
+            <h3 class="text-base font-bold text-slate-900 mt-0.5 mb-3">Protokol Interview (Temu Bual ${c.partnerGroup})</h3>
+            <ol class="space-y-3 text-xs text-slate-700 list-decimal pl-4">
+              ${c.interview.map(q => `
+                <li class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 leading-relaxed">${q}</li>
+              `).join("")}
+            </ol>
+          </div>
+        </div>
+
+        <!-- Bahagian 3: PIN-Protected Informant Script -->
+        <div class="bg-amber-50/80 rounded-2xl p-6 shadow-sm border border-amber-300 print-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Bahagian 3 • Kawalan Kerahsiaan Simulasi</span>
+              <h3 class="text-base font-bold text-slate-900 mt-0.5">Skrip Watak Informan (${c.groupLabel})</h3>
+            </div>
+            ${!isUnlocked ? `
+              <div class="flex items-center gap-2 no-print">
+                <input type="password" id="script-pin-${c.id}" placeholder="PIN (1234)" class="w-28 rounded-xl border border-amber-400 bg-white px-3 py-1.5 text-xs font-bold text-center" onkeydown="if(event.key==='Enter') unlockInformantScript('${c.id}')" />
+                <button onclick="unlockInformantScript('${c.id}')" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow transition">
+                  Buka Skrip Informan Bahagian 3
+                </button>
+              </div>
+            ` : `
+              <button onclick="lockInformantScript('${c.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-semibold">
+                Kunci Semula Skrip
+              </button>
+            `}
+          </div>
+
+          ${isUnlocked ? `
+            <div class="mt-4 pt-4 border-t border-amber-200 space-y-3 text-xs text-slate-800">
+              <p class="font-bold text-amber-950">Watak Anda: ${c.roleSection.roleCompany}</p>
+              <p class="text-amber-900 font-medium">${c.roleSection.actors}</p>
+              <ol class="space-y-2.5 list-decimal pl-4">
+                <li class="p-3 rounded-xl bg-white border border-amber-200"><strong>Jawapan Corporate Identity:</strong> <em>"${c.roleSection.answers[0]}"</em></li>
+                <li class="p-3 rounded-xl bg-white border border-amber-200"><strong>Jawapan Advertising:</strong> <em>"${c.roleSection.answers[1]}"</em></li>
+                <li class="p-3 rounded-xl bg-white border border-amber-200"><strong>Jawapan Packaging:</strong> <em>"${c.roleSection.answers[2]}"</em></li>
+              </ol>
+            </div>
+          ` : `
+            <p class="text-xs text-amber-900 mt-2">
+              Skrip jawapan informan dikunci bagi mengelakkan kebocoran maklumat awal. Hanya informan terpilih pada sesi temu bual dibenarkan membukanya menggunakan PIN pensyarah.
+            </p>
+          `}
+        </div>
+      `;
+    }
+
+    function unlockInformantScript(caseId) {
+      const input = document.getElementById(`script-pin-${caseId}`);
+      if (input && input.value.trim() === adminPin) {
+        unlockedScripts[caseId] = true;
+        renderCaseDetail(activeCaseIndex);
+        showToast("Skrip Informan Bahagian 3 dibuka.");
+      } else {
+        showToast("PIN salah! Sila semak dengan pensyarah.", true);
+      }
+    }
+
+    function lockInformantScript(caseId) {
+      delete unlockedScripts[caseId];
+      renderCaseDetail(activeCaseIndex);
+    }
+
+    function goToSurveyForGroup(idx) {
+      switchTab("borang");
+      const select = document.getElementById("survey-target-group");
+      select.selectedIndex = idx;
+      updateSurveyQuestionsUI();
+    }
+
+    // =========================================================================
+    // 7. DIGITAL SURVEY FORM (TAB 3)
+    // =========================================================================
+    function populateGroupDropdowns() {
+      const optionsHTML = appCases.map((c, idx) =>
+        `<option value="${c.id}">${c.groupLabel} — ${c.companyName}</option>`
+      ).join("");
+
+      document.getElementById("survey-target-group").innerHTML = optionsHTML;
+      document.getElementById("calc-group-select").innerHTML = optionsHTML;
+    }
+
+    function updateSurveyQuestionsUI() {
+      const groupId = document.getElementById("survey-target-group").value;
+      const c = appCases.find(item => item.id === groupId) || appCases[0];
+      if (!c) return;
+
+      document.getElementById("label-demo-freq").textContent = c.demoQuestions.freqLabel;
+      document.getElementById("demo-freq").innerHTML = c.demoQuestions.freqOptions
+        .map(opt => `<option value="${opt}">${opt}</option>`).join("");
+
+      document.getElementById("label-demo-factor").textContent = c.demoQuestions.factorLabel;
+      document.getElementById("demo-factor").innerHTML = c.demoQuestions.factorOptions
+        .map(opt => `<option value="${opt}">${opt}</option>`).join("");
+
+      const likertContainer = document.getElementById("survey-likert-container");
+      likertContainer.innerHTML = c.items.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-3">
+            <span class="text-teal-700 font-bold">B${idx + 1}.</span> ${item}
+          </p>
+          <div class="grid grid-cols-5 gap-2 text-center">
+            ${[1, 2, 3, 4, 5].map(score => `
+              <label class="cursor-pointer">
+                <input type="radio" name="likert_b${idx + 1}" value="${score}" required class="peer sr-only" />
+                <div class="py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 peer-checked:bg-teal-700 peer-checked:text-white peer-checked:border-teal-700 transition">
+                  ${score}
+                </div>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function submitSurvey(e) {
+      e.preventDefault();
+      const groupId = document.getElementById("survey-target-group").value;
+      const scores = [];
+      for (let i = 1; i <= 6; i++) {
+        const checked = document.querySelector(`input[name="likert_b${i}"]:checked`);
+        if (!checked) {
+          showToast(`Sila pilih skor untuk item B${i}.`, true);
+          return;
+        }
+        scores.push(parseInt(checked.value, 10));
+      }
+
+      const record = {
+        id: Date.now(),
+        groupId,
+        gender: document.getElementById("demo-gender").value,
+        age: document.getElementById("demo-age").value,
+        freq: document.getElementById("demo-freq").value,
+        factor: document.getElementById("demo-factor").value,
+        scores
+      };
+
+      appResponses.push(record);
+      saveResponsesToStorage();
+      e.target.reset();
+      updateSurveyQuestionsUI();
+      showToast("Jawapan berjaya direkodkan ke dalam Kalkulator Analisis!");
+    }
+
+    // =========================================================================
+    // 8. DATA ANALYSIS CALCULATOR — LEVEL 1 & LEVEL 2 (TAB 4)
+    // =========================================================================
+    function loadSampleDataForGroup() {
+      const groupId = document.getElementById("calc-group-select").value;
+      const c = appCases.find(item => item.id === groupId);
+      if (!c) return;
+
+      const samplePatterns = [
+        { gender: "Lelaki", age: "18–20 tahun", scores: [2, 2, 2, 2, 1, 2] },
+        { gender: "Perempuan", age: "18–20 tahun", scores: [1, 2, 2, 1, 1, 2] },
+        { gender: "Perempuan", age: "21–23 tahun", scores: [2, 3, 2, 2, 2, 1] },
+        { gender: "Lelaki", age: "21–23 tahun", scores: [3, 2, 1, 2, 2, 2] },
+        { gender: "Perempuan", age: "18–20 tahun", scores: [2, 2, 3, 2, 1, 1] },
+        { gender: "Lelaki", age: "18–20 tahun", scores: [2, 1, 2, 2, 2, 2] },
+        { gender: "Perempuan", age: "21–23 tahun", scores: [4, 3, 2, 3, 2, 2] },
+        { gender: "Lelaki", age: "24 tahun ke atas", scores: [2, 2, 2, 1, 1, 2] },
+        { gender: "Perempuan", age: "18–20 tahun", scores: [3, 3, 3, 3, 2, 3] },
+        { gender: "Lelaki", age: "21–23 tahun", scores: [1, 2, 2, 2, 1, 1] },
+        { gender: "Perempuan", age: "18–20 tahun", scores: [2, 2, 1, 2, 2, 2] },
+        { gender: "Lelaki", age: "18–20 tahun", scores: [4, 4, 3, 3, 2, 3] },
+        { gender: "Perempuan", age: "21–23 tahun", scores: [2, 2, 2, 2, 1, 2] },
+        { gender: "Lelaki", age: "21–23 tahun", scores: [3, 2, 2, 3, 2, 2] },
+        { gender: "Perempuan", age: "24 tahun ke atas", scores: [2, 1, 2, 2, 1, 1] }
+      ];
+
+      samplePatterns.forEach((p, i) => {
+        appResponses.push({
+          id: Date.now() + i,
+          groupId,
+          gender: p.gender,
+          age: p.age,
+          freq: c.demoQuestions.freqOptions[i % c.demoQuestions.freqOptions.length],
+          factor: c.demoQuestions.factorOptions[i % c.demoQuestions.factorOptions.length],
+          scores: p.scores
+        });
+      });
+
+      saveResponsesToStorage();
+      renderCalculator();
+      showToast(`15 data sampel dimuatkan untuk ${c.companyName}.`);
+    }
+
+    function clearGroupResponses() {
+      const groupId = document.getElementById("calc-group-select").value;
+      appResponses = appResponses.filter(r => r.groupId !== groupId);
+      saveResponsesToStorage();
+      renderCalculator();
+      showToast("Data responden kumpulan ini telah dikosongkan.");
+    }
+
+    function renderCalculator() {
+      const groupId = document.getElementById("calc-group-select").value;
+      const c = appCases.find(item => item.id === groupId) || appCases[0];
+      if (!c) return;
+
+      const records = appResponses.filter(r => r.groupId === groupId);
+      const N = records.length;
+
+      document.getElementById("kpi-total-n").textContent = N;
+
+      const l1Body = document.getElementById("calc-level1-body");
+      const barsContainer = document.getElementById("calc-visual-bars");
+      const l2Body = document.getElementById("calc-level2-body");
+
+      if (N === 0) {
+        document.getElementById("kpi-critical-count").textContent = "0 / 6 Item";
+        document.getElementById("kpi-overall-mean").textContent = "0.00";
+        document.getElementById("kpi-audit-status").textContent = "Tiada Data Lagi";
+        l1Body.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Tiada data responden untuk kumpulan ini. Sila isi Borang Soal Selidik atau klik "+ Muat Data Contoh".</td></tr>`;
+        barsContainer.innerHTML = "";
+        l2Body.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">Menunggu kemasukan data responden...</td></tr>`;
+        document.getElementById("auto-report-output").value = "Sila kumpulkan data soal selidik terlebih dahulu untuk menjana rumusan laporan automatik.";
+        return;
+      }
+
+      let criticalCount = 0;
+      let totalMeanSum = 0;
+      let worstItem = { code: "B1", text: c.items[0], negPct: 0, negFreq: 0, mean: 0 };
+
+      let l1HTML = "";
+      let barsHTML = "";
+      let l2HTML = "";
+
+      c.items.forEach((itemText, idx) => {
+        const scores = records.map(r => r.scores[idx]);
+        const negFreq = scores.filter(s => s <= 2).length;
+        const neuFreq = scores.filter(s => s === 3).length;
+        const posFreq = scores.filter(s => s >= 4).length;
+
+        const negPct = ((negFreq / N) * 100).toFixed(1);
+        const neuPct = ((neuFreq / N) * 100).toFixed(1);
+        const posPct = ((posFreq / N) * 100).toFixed(1);
+
+        // Level 2 stats
+        const mean = scores.reduce((a, b) => a + b, 0) / N;
+        totalMeanSum += mean;
+        const variance = scores.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) / (N > 1 ? N - 1 : 1);
+        const sd = Math.sqrt(variance);
+
+        const maleScores = records.filter(r => r.gender === "Lelaki").map(r => r.scores[idx]);
+        const femaleScores = records.filter(r => r.gender === "Perempuan").map(r => r.scores[idx]);
+        const maleMean = maleScores.length ? (maleScores.reduce((a, b) => a + b, 0) / maleScores.length).toFixed(2) : "-";
+        const femaleMean = femaleScores.length ? (femaleScores.reduce((a, b) => a + b, 0) / femaleScores.length).toFixed(2) : "-";
+
+        if (parseFloat(negPct) >= worstItem.negPct) {
+          worstItem = { code: `B${idx + 1}`, text: itemText, negPct: parseFloat(negPct), negFreq, mean: mean.toFixed(2) };
+        }
+
+        // Decision status
+        let statusBadge = "";
+        if (parseFloat(negPct) > 50) {
+          criticalCount++;
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold border border-rose-300">KRITIKAL (Perlu Redesign)</span>`;
+        } else if (parseFloat(neuPct) > 40) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold border border-amber-300">LEMAH / KURANG IMPAK</span>`;
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">BAIK (Kekalkan)</span>`;
+        }
+
+        // Mean level
+        let meanLevel = "Sederhana";
+        let meanColor = "text-amber-700 font-bold";
+        if (mean <= 2.33) { meanLevel = "Rendah (Negatif)"; meanColor = "text-rose-700 font-bold"; }
+        else if (mean >= 3.67) { meanLevel = "Tinggi (Positif)"; meanColor = "text-emerald-700 font-bold"; }
+
+        l1HTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-[#1E3A5F]">B${idx + 1}</td>
+            <td class="p-2.5 text-slate-800">${itemText}</td>
+            <td class="p-2.5 text-center font-semibold text-rose-700">${negFreq} (${negPct}%)</td>
+            <td class="p-2.5 text-center font-semibold text-amber-700">${neuFreq} (${neuPct}%)</td>
+            <td class="p-2.5 text-center font-semibold text-emerald-700">${posFreq} (${posPct}%)</td>
+            <td class="p-2.5 text-center">${statusBadge}</td>
+          </tr>
+        `;
+
+        barsHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <span>B${idx + 1}: ${itemText.substring(0, 65)}...</span>
+              <span>Tidak Setuju: ${negPct}% | Setuju: ${posPct}%</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden flex">
+              <div style="width: ${negPct}%" class="bg-rose-600 h-full" title="Tidak Setuju: ${negPct}%"></div>
+              <div style="width: ${neuPct}%" class="bg-amber-400 h-full" title="Neutral: ${neuPct}%"></div>
+              <div style="width: ${posPct}%" class="bg-emerald-600 h-full" title="Setuju: ${posPct}%"></div>
+            </div>
+          </div>
+        `;
+
+        l2HTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-bold text-[#1E3A5F]">B${idx + 1}</td>
+            <td class="p-2.5 text-slate-800">${itemText}</td>
+            <td class="p-2.5 text-center font-extrabold text-slate-900">${mean.toFixed(2)}</td>
+            <td class="p-2.5 text-center text-slate-600">${sd.toFixed(2)}</td>
+            <td class="p-2.5 text-center ${meanColor}">${meanLevel}</td>
+            <td class="p-2.5 text-center font-semibold">${maleMean}</td>
+            <td class="p-2.5 text-center font-semibold">${femaleMean}</td>
+          </tr>
+        `;
+      });
+
+      const overallMean = (totalMeanSum / 6).toFixed(2);
+      document.getElementById("kpi-critical-count").textContent = `${criticalCount} / 6 Item`;
+      document.getElementById("kpi-overall-mean").textContent = overallMean;
+      document.getElementById("kpi-audit-status").textContent = criticalCount > 0 ? "Memerlukan Redesign Segera" : "Memuaskan";
+
+      l1Body.innerHTML = l1HTML;
+      barsContainer.innerHTML = barsHTML;
+      l2Body.innerHTML = l2HTML;
+
+      // Generate structured BM academic report paragraph
+      const reportText =
+        `LAPORAN ANALISIS DATA & TRIANGULASI: ${c.companyName.toUpperCase()} (${c.groupLabel})\n` +
+        `Jumlah Responden (N) = ${N} orang | Purata Skor Min Keseluruhan = ${overallMean} / 5.00\n\n` +
+        `1. DAPATAN KUANTITATIF (BAHAGIAN 1):\n` +
+        `Berdasarkan analisis deskriptif terhadap ${N} orang responden, isu paling kritikal dikenal pasti pada item ${worstItem.code} ("${worstItem.text}"), di mana seramai ${worstItem.negFreq} orang (${worstItem.negPct}%) responden menyatakan tidak bersetuju (gabungan skala 1 dan 2) dengan skor min rendah sebanyak ${worstItem.mean}. Secara keseluruhan, sebanyak ${criticalCount} daripada 6 elemen visual berada pada tahap kritikal yang memerlukan penambahbaikan reka bentuk.\n\n` +
+        `2. INTEGRASI KUALITATIF & JUSTIFIKASI REDESIGN (BAHAGIAN 2):\n` +
+        `Dapatan kuantitatif ini selari dengan hasil temu bual bersama informan daripada ${c.partnerGroup}, yang mengesahkan wujudnya kekangan pada reka bentuk semasa terutamanya dari segi: (i) ${c.flaws.ci} (ii) ${c.flaws.adv} dan (iii) ${c.flaws.pkg} Oleh itu, cadangan reka bentuk semula (redesign) akan memfokuskan kepada pemodenan identiti korporat, penyusunan semula hierarki tipografi promosi, serta penambahbaikan fungsi pembungkusan.`;
+
+      document.getElementById("auto-report-output").value = reportText;
+    }
+
+    function copyReportText() {
+      const textarea = document.getElementById("auto-report-output");
+      textarea.select();
+      document.execCommand("copy");
+      showToast("Teks rumusan laporan berjaya disalin!");
+    }
+
+    function exportGroupCSV() {
+      const groupId = document.getElementById("calc-group-select").value;
+      const records = appResponses.filter(r => r.groupId === groupId);
+      if (!records.length) {
+        showToast("Tiada data untuk dieksport.", true);
+        return;
+      }
+      let csv = "Responden,Kumpulan,Jantina,Umur,Kekerapan,Faktor,B1,B2,B3,B4,B5,B6\n";
+      records.forEach((r, i) => {
+        csv += `R${i + 1},${r.groupId},"${r.gender}","${r.age}","${r.freq}","${r.factor}",${r.scores.join(",")}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Data_Mentah_SimuReka_${groupId}.csv`;
+      a.click();
+      showToast(`Fail CSV Data_Mentah_SimuReka_${groupId}.csv dimuat turun.`);
+    }
+
+    // =========================================================================
+    // 9. LECTURER ADMIN MODE — EDIT, ADD, EXPORT & IMPORT JSON (TAB 5)
+    // =========================================================================
+    function unlockAdminMode() {
+      const val = document.getElementById("admin-pin-input").value.trim();
+      if (val === adminPin) {
+        document.getElementById("admin-pin-gate").classList.add("hidden");
+        document.getElementById("admin-dashboard").classList.remove("hidden");
+        populateAdminCaseSelect();
+        loadCaseIntoEditor();
+        showToast("Mod Pensyarah dibuka.");
+      } else {
+        showToast("PIN tidak sah!", true);
+      }
+    }
+
+    function updateAdminPin() {
+      const newPin = document.getElementById("new-pin-input").value.trim();
+      if (newPin.length < 4) {
+        showToast("PIN mestilah sekurang-kurangnya 4 aksara.", true);
+        return;
+      }
+      adminPin = newPin;
+      localStorage.setItem(STORAGE_KEY_PIN, adminPin);
+      document.getElementById("new-pin-input").value = "";
+      showToast(`PIN baharu (${adminPin}) telah disimpan!`);
+    }
+
+    function populateAdminCaseSelect() {
+      const select = document.getElementById("admin-case-select");
+      select.innerHTML = appCases.map((c, idx) =>
+        `<option value="${idx}">${c.groupLabel}: ${c.companyName}</option>`
+      ).join("");
+    }
+
+    function loadCaseIntoEditor() {
+      const idx = parseInt(document.getElementById("admin-case-select").value, 10) || 0;
+      const c = appCases[idx];
+      if (!c) return;
+
+      document.getElementById("edit-case-index").value = idx;
+      document.getElementById("edit-group-label").value = c.groupLabel;
+      document.getElementById("edit-company-name").value = c.companyName;
+      document.getElementById("edit-location").value = c.location;
+      document.getElementById("edit-partner-group").value = c.partnerGroup;
+      document.getElementById("edit-target-market").value = c.targetMarket;
+      document.getElementById("edit-operation").value = c.operation;
+      document.getElementById("edit-flaw-pkg").value = c.flaws.pkg;
+      document.getElementById("edit-flaw-adv").value = c.flaws.adv;
+      document.getElementById("edit-flaw-ci").value = c.flaws.ci;
+
+      for (let i = 0; i < 6; i++) {
+        document.getElementById(`edit-b${i + 1}`).value = c.items[i] || "";
+      }
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`edit-q${i + 1}`).value = c.interview[i] || "";
+      }
+
+      document.getElementById("edit-role-company").value = c.roleSection.roleCompany;
+      document.getElementById("edit-role-actors").value = c.roleSection.actors;
+      document.getElementById("edit-ans-1").value = c.roleSection.answers[0] || "";
+      document.getElementById("edit-ans-2").value = c.roleSection.answers[1] || "";
+      document.getElementById("edit-ans-3").value = c.roleSection.answers[2] || "";
+    }
+
+    function createNewCaseTemplate() {
+      const nextNum = appCases.length + 1;
+      const newCase = {
+        id: `K${nextNum}`,
+        groupLabel: `Kumpulan ${nextNum}`,
+        companyName: `Syarikat Kajian Baharu ${nextNum}`,
+        location: "Pahang, Malaysia",
+        partnerGroup: "Kumpulan 1",
+        operation: "Nyatakan latar belakang operasi dan produk utama syarikat di sini.",
+        targetMarket: "Nyatakan sasaran pasaran baharu syarikat di sini.",
+        flaws: {
+          pkg: "Nyatakan kelemahan pembungkusan (Packaging) semasa.",
+          adv: "Nyatakan kelemahan poster promosi (Advertising) semasa.",
+          ci: "Nyatakan kelemahan logo / identiti korporat semasa."
+        },
+        visualTheme: { primary: "#0F766E", secondary: "#F59E0B", accent: "#F0FDFA", svgType: "generic" },
+        demoQuestions: {
+          freqLabel: "A3. Kekerapan menggunakan produk/perkhidmatan ini",
+          freqOptions: ["1–2 kali", "3–4 kali", "5 kali ke atas"],
+          factorLabel: "A4. Faktor utama memilih jenama ini",
+          factorOptions: ["Reka bentuk visual", "Harga", "Kualiti produk"]
+        },
+        items: [
+          "(Corporate Identity) Logo syarikat kelihatan moden dan mudah dikenali.",
+          "(Corporate Identity) Tipografi dan warna logo sesuai untuk pelbagai media.",
+          "(Advertising) Poster iklan promosi mudah difahami dan menarik perhatian.",
+          "(Advertising) Susun atur visual promosi berjaya bersaing di pasaran.",
+          "(Packaging) Pembungkusan produk kelihatan kemas dan meyakinkan.",
+          "(Packaging) Maklumat pada label produk tersusun dengan jelas."
+        ],
+        interview: [
+          "(Corporate Identity): Apakah hala tuju penjenamaan semula logo syarikat?",
+          "(Advertising): Apakah konsep iklan yang paling sesuai untuk pengguna muda?",
+          "(Packaging): Apakah kekangan kos dan material pembungkusan baharu?"
+        ],
+        roleSection: {
+          roleCompany: `Watak Syarikat Informan Kumpulan ${nextNum}`,
+          actors: "Informan 1: Pengasas Syarikat | Informan 2: Pengurus Pemasaran",
+          answers: [
+            "Jawapan informan berkaitan identiti korporat dan logo.",
+            "Jawapan informan berkaitan strategi pengiklanan.",
+            "Jawapan informan berkaitan spesifikasi pembungkusan."
+          ]
+        }
+      };
+
+      appCases.push(newCase);
+      saveCasesToStorage();
+      populateAdminCaseSelect();
+      document.getElementById("admin-case-select").value = appCases.length - 1;
+      loadCaseIntoEditor();
+      refreshAllViews();
+      showToast(`Kumpulan ${nextNum} berjaya ditambah! Sila sunting butirannya.`);
+    }
+
+    function saveCaseChanges(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("edit-case-index").value, 10);
+      const target = appCases[idx];
+      if (!target) return;
+
+      target.groupLabel = document.getElementById("edit-group-label").value.trim();
+      target.companyName = document.getElementById("edit-company-name").value.trim();
+      target.location = document.getElementById("edit-location").value.trim();
+      target.partnerGroup = document.getElementById("edit-partner-group").value.trim();
+      target.targetMarket = document.getElementById("edit-target-market").value.trim();
+      target.operation = document.getElementById("edit-operation").value.trim();
+      target.flaws.pkg = document.getElementById("edit-flaw-pkg").value.trim();
+      target.flaws.adv = document.getElementById("edit-flaw-adv").value.trim();
+      target.flaws.ci = document.getElementById("edit-flaw-ci").value.trim();
+
+      target.items = [
+        document.getElementById("edit-b1").value.trim(),
+        document.getElementById("edit-b2").value.trim(),
+        document.getElementById("edit-b3").value.trim(),
+        document.getElementById("edit-b4").value.trim(),
+        document.getElementById("edit-b5").value.trim(),
+        document.getElementById("edit-b6").value.trim()
+      ];
+
+      target.interview = [
+        document.getElementById("edit-q1").value.trim(),
+        document.getElementById("edit-q2").value.trim(),
+        document.getElementById("edit-q3").value.trim()
+      ];
+
+      target.roleSection.roleCompany = document.getElementById("edit-role-company").value.trim();
+      target.roleSection.actors = document.getElementById("edit-role-actors").value.trim();
+      target.roleSection.answers = [
+        document.getElementById("edit-ans-1").value.trim(),
+        document.getElementById("edit-ans-2").value.trim(),
+        document.getElementById("edit-ans-3").value.trim()
+      ];
+
+      saveCasesToStorage();
+      refreshAllViews();
+      showToast(`Perubahan bagi ${target.companyName} telah disimpan!`);
+    }
+
+    function refreshAllViews() {
+      renderScheduleTable();
+      renderCaseSelectorPills();
+      renderCaseDetail(activeCaseIndex);
+      populateGroupDropdowns();
+      updateSurveyQuestionsUI();
+      populateAdminCaseSelect();
+    }
+
+    function exportDatabaseJSON() {
+      const payload = {
+        app: "SimuReka Digital Edition",
+        exportedAt: new Date().toISOString(),
+        cases: appCases,
+        responses: appResponses
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SimuReka_Database_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("Fail pangkalan data .JSON berjaya dieksport!");
+    }
+
+    function importDatabaseJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.cases)) {
+            appCases = parsed.cases;
+            saveCasesToStorage();
+          }
+          if (Array.isArray(parsed.responses)) {
+            appResponses = parsed.responses;
+            saveResponsesToStorage();
+          }
+          refreshAllViews();
+          loadCaseIntoEditor();
+          showToast("Pangkalan data .JSON berjaya diimport dan dikemas kini!");
+        } catch (err) {
+          showToast("Format fail .JSON tidak sah.", true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaultDatabase() {
+      appCases = JSON.parse(JSON.stringify(DEFAULT_CASES));
+      saveCasesToStorage();
+      refreshAllViews();
+      loadCaseIntoEditor();
+      showToast("Semua 8 kajian kes telah dipulihkan kepada tetapan asal.");
+    }
+
+    // Boot Application
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
