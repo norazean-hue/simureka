@@ -146,45 +146,64 @@
       <!-- Matriks 3 Tahap Inovasi SimuReka -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
         <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Skalabiliti Kurikulum &amp; Sains Sosial</span>
-        <h2 class="text-lg font-bold text-slate-900 mt-0.5 mb-4">Matriks Tiga Tahap Analisis Data SimuReka</h2>
+        <h2 class="text-lg font-bold text-slate-900 mt-0.5 mb-1">Matriks Tiga Tahap Analisis Data SimuReka</h2>
+        <p class="text-xs text-slate-500 mb-4">Klik pada mana-mana kad tahap di bawah untuk membuka kalkulator analisis data tahap berkenaan secara terus.</p>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="rounded-xl border-2 border-teal-600 bg-teal-50/40 p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-teal-700 text-white text-xs font-bold">TAHAP 1: ASAS</span>
-              <span class="text-xs font-semibold text-teal-800">Diploma / Sijil</span>
+          <div onclick="openCalculatorTier(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openCalculatorTier(1)" class="group cursor-pointer rounded-xl border-2 border-teal-600 bg-teal-50/40 hover:bg-teal-50 hover:shadow-md hover:-translate-y-0.5 transition-all p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-teal-700 text-white text-xs font-bold">TAHAP 1: ASAS</span>
+                <span class="text-xs font-semibold text-teal-800">Diploma / Sijil</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Statistik Deskriptif Peratusan</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li>Pengiraan <strong>Kekerapan (f)</strong> dan <strong>Peratusan (%)</strong> bagi setiap item.</li>
+                <li>Penggabungan Skala Likert: Tidak Setuju (1–2), Neutral (3), Setuju (4–5).</li>
+                <li>Penentuan status automatik: <strong>Kritikal (&gt;50% Tidak Setuju)</strong> untuk tindakan <em>redesign</em>.</li>
+              </ul>
             </div>
-            <h3 class="font-bold text-slate-900 text-sm mb-2">Statistik Deskriptif Peratusan</h3>
-            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
-              <li>Pengiraan <strong>Kekerapan (f)</strong> dan <strong>Peratusan (%)</strong> bagi setiap item.</li>
-              <li>Penggabungan Skala Likert: Tidak Setuju (1–2), Neutral (3), Setuju (4–5).</li>
-              <li>Penentuan status automatik: <strong>Kritikal (&gt;50% Tidak Setuju)</strong> untuk tindakan <em>redesign</em>.</li>
-            </ul>
+            <div class="mt-4 pt-3 border-t border-teal-200/80 flex items-center justify-between">
+              <span class="text-xs font-bold text-teal-800 group-hover:text-teal-950">Klik untuk Buka Kalkulator Tahap 1</span>
+              <span class="text-teal-700 font-bold group-hover:translate-x-1 transition-transform">→</span>
+            </div>
           </div>
 
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-bold">TAHAP 2: PERTENGAHAN</span>
-              <span class="text-xs font-semibold text-slate-600">Diploma Akhir / Degree</span>
+          <div onclick="openCalculatorTier(2)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openCalculatorTier(2)" class="group cursor-pointer rounded-xl border-2 border-[#1E3A5F]/30 hover:border-[#1E3A5F] bg-slate-50 hover:bg-blue-50/40 hover:shadow-md hover:-translate-y-0.5 transition-all p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-bold">TAHAP 2: PERTENGAHAN</span>
+                <span class="text-xs font-semibold text-slate-600">Diploma Akhir / Degree</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Kecenderungan Memusat &amp; Jadual Silang</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li>Pengiraan <strong>Skor Min (Mean)</strong> dan <strong>Sisihan Piawai (SD)</strong>.</li>
+                <li>Julat interpretasi: Rendah (1.00–2.33), Sederhana (2.34–3.66), Tinggi (3.67–5.00).</li>
+                <li><strong>Cross-Tabulation</strong> perbezaan skor mengikut jantina serta pengekodan tema kualitatif.</li>
+              </ul>
             </div>
-            <h3 class="font-bold text-slate-900 text-sm mb-2">Kecenderungan Memusat &amp; Jadual Silang</h3>
-            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
-              <li>Pengiraan <strong>Skor Min (Mean)</strong> dan <strong>Sisihan Piawai (SD)</strong>.</li>
-              <li>Julat interpretasi: Rendah (1.00–2.33), Sederhana (2.34–3.66), Tinggi (3.67–5.00).</li>
-              <li><strong>Cross-Tabulation</strong> perbezaan skor mengikut jantina serta pengekodan tema kualitatif.</li>
-            </ul>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1E3A5F] group-hover:text-slate-950">Klik untuk Buka Kalkulator Tahap 2</span>
+              <span class="text-[#1E3A5F] font-bold group-hover:translate-x-1 transition-transform">→</span>
+            </div>
           </div>
 
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-xs font-bold">TAHAP 3: LANJUTAN</span>
-              <span class="text-xs font-semibold text-slate-600">Sains Sosial / Pascasiswazah</span>
+          <div onclick="openCalculatorTier(3)" role="button" tabindex="0" onkeydown="if(event.key==='Enter') openCalculatorTier(3)" class="group cursor-pointer rounded-xl border-2 border-slate-300 hover:border-slate-700 bg-slate-50 hover:bg-slate-100 hover:shadow-md hover:-translate-y-0.5 transition-all p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-700 text-white text-xs font-bold">TAHAP 3: LANJUTAN</span>
+                <span class="text-xs font-semibold text-slate-600">Sains Sosial / Pascasiswazah</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-2">Statistik Inferensi &amp; Hipotesis</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                <li>Kalkulator terbina <strong>Ujian-t (T-Test)</strong> dan <strong>Korelasi Pearson (r)</strong>.</li>
+                <li>Triangulasi kaedah campuran (<em>Mixed-Methods Joint Display</em>).</li>
+                <li>Eksport data mentah CSV ke perisian <strong>SPSS / JASP / Jamovi</strong>.</li>
+              </ul>
             </div>
-            <h3 class="font-bold text-slate-900 text-sm mb-2">Statistik Inferensi &amp; Hipotesis</h3>
-            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
-              <li>Eksport data mentah CSV ke perisian <strong>SPSS / JASP / Jamovi</strong>.</li>
-              <li>Pengujian hipotesis menggunakan <strong>Ujian-t (T-Test)</strong>, <strong>ANOVA</strong>, dan <strong>Korelasi Pearson (r)</strong>.</li>
-              <li>Triangulasi kaedah campuran (<em>Mixed-Methods Joint Display</em>).</li>
-            </ul>
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800 group-hover:text-slate-950">Klik untuk Buka Modul Inferensi &amp; Eksport Tahap 3</span>
+              <span class="text-slate-800 font-bold group-hover:translate-x-1 transition-transform">→</span>
+            </div>
           </div>
         </div>
       </div>
@@ -272,7 +291,9 @@
           </div>
 
           <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p class="text-xs text-slate-500">Data akan terus disimpan ke dalam Kalkulator Analisis Data kumpulan berkenaan.</p>
+            <button type="button" onclick="loadSampleDataFromSurveyTab()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-semibold text-xs transition">
+              + Muat Data Sampel Simulasi (15 Responden)
+            </button>
             <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-bold text-sm shadow-md transition">
               Hantar Jawapan Soal Selidik
             </button>
@@ -281,10 +302,10 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: KALKULATOR ANALISIS DATA (TAHAP 1 & 2) ==================== -->
+    <!-- ==================== TAB 4: KALKULATOR ANALISIS DATA (TAHAP 1, 2 & 3) ==================== -->
     <section id="view-kalkulator" class="hidden space-y-6">
       <!-- Control Header -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 print-card">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 print-card space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex-1">
             <label for="calc-group-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Pilih Kumpulan untuk Dianalisis:</label>
@@ -303,6 +324,19 @@
               Set Semula Data Kumpulan
             </button>
           </div>
+        </div>
+
+        <!-- Tier Sub-Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-200 no-print">
+          <button onclick="switchCalcTier(1)" id="tier-btn-1" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow transition">
+            Tahap 1: Asas (Peratusan &amp; Graf)
+          </button>
+          <button onclick="switchCalcTier(2)" id="tier-btn-2" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Tahap 2: Pertengahan (Min, SD &amp; Silang Jantina)
+          </button>
+          <button onclick="switchCalcTier(3)" id="tier-btn-3" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Tahap 3: Lanjutan (Ujian-t, Korelasi r &amp; Triangulasi)
+          </button>
         </div>
       </div>
 
@@ -326,82 +360,194 @@
         </div>
       </div>
 
-      <!-- Tahap 1: Jadual Peratusan & Status + Graf -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
-          <div>
-            <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold">TAHAP 1: ASAS (DIPLOMA)</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-1">Jadual Kekerapan (f), Peratusan (%) &amp; Graf Perbandingan</h3>
+      <!-- TIER 1 PANEL: Tahap 1 Asas -->
+      <div id="tier-panel-1" class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold">TAHAP 1: ASAS (DIPLOMA / SIJIL)</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Jadual Kekerapan (f), Peratusan (%) &amp; Graf Perbandingan</h3>
+            </div>
+            <p class="text-xs text-slate-500">Formula: (f ÷ N) × 100</p>
           </div>
-          <p class="text-xs text-slate-500">Formula: (f ÷ N) × 100</p>
-        </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-800 text-white">
-                <th class="p-2.5">Kod</th>
-                <th class="p-2.5">Item Penilaian Reka Bentuk</th>
-                <th class="p-2.5 text-center bg-rose-900/60">Tidak Setuju (1–2)<br>f (%)</th>
-                <th class="p-2.5 text-center bg-amber-900/60">Neutral (3)<br>f (%)</th>
-                <th class="p-2.5 text-center bg-emerald-900/60">Setuju (4–5)<br>f (%)</th>
-                <th class="p-2.5 text-center">Status Keputusan</th>
-              </tr>
-            </thead>
-            <tbody id="calc-level1-body" class="divide-y divide-slate-200">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="p-2.5">Kod</th>
+                  <th class="p-2.5">Item Penilaian Reka Bentuk</th>
+                  <th class="p-2.5 text-center bg-rose-900/60">Tidak Setuju (1–2)<br>f (%)</th>
+                  <th class="p-2.5 text-center bg-amber-900/60">Neutral (3)<br>f (%)</th>
+                  <th class="p-2.5 text-center bg-emerald-900/60">Setuju (4–5)<br>f (%)</th>
+                  <th class="p-2.5 text-center">Status Keputusan</th>
+                </tr>
+              </thead>
+              <tbody id="calc-level1-body" class="divide-y divide-slate-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Visual Horizontal Stacked Bar Chart -->
+          <div class="pt-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Visualisasi Taburan Peratusan Setiap Item (Merah = Tidak Setuju | Kuning = Neutral | Hijau = Setuju)</h4>
+            <div id="calc-visual-bars" class="space-y-3">
               <!-- Populated dynamically -->
-            </tbody>
-          </table>
+            </div>
+          </div>
         </div>
 
-        <!-- Visual Horizontal Stacked Bar Chart -->
-        <div class="pt-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Visualisasi Taburan Peratusan Setiap Item (Merah = Tidak Setuju | Kuning = Neutral | Hijau = Setuju)</h4>
-          <div id="calc-visual-bars" class="space-y-3">
+        <!-- Auto-Generated Bahasa Melayu Report Template -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Penjana Draf Laporan Pelajar (Tahap 1)</span>
+              <h3 class="text-lg font-bold text-slate-900">Rumusan Interpretasi Data &amp; Justifikasi Redesign</h3>
+            </div>
+            <button onclick="copyReportText()" class="no-print px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold transition">
+              Salin Teks Laporan
+            </button>
+          </div>
+          <textarea id="auto-report-output" rows="7" readonly class="w-full rounded-xl bg-slate-50 border border-slate-300 p-4 text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- TIER 2 PANEL: Tahap 2 Pertengahan -->
+      <div id="tier-panel-2" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-[#1E3A5F] text-white text-xs font-bold">TAHAP 2: PERTENGAHAN (DIPLOMA AKHIR / DEGREE)</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Analisis Skor Min, Sisihan Piawai (SD) &amp; Silang Jantina (Cross-Tab)</h3>
+            </div>
+            <p class="text-xs text-slate-500">Julat Min: 1.00–2.33 (Rendah) • 2.34–3.66 (Sederhana) • 3.67–5.00 (Tinggi)</p>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#1E3A5F] text-white">
+                  <th class="p-2.5">Kod</th>
+                  <th class="p-2.5">Dimensi &amp; Item</th>
+                  <th class="p-2.5 text-center">Skor Min</th>
+                  <th class="p-2.5 text-center">Sisihan Piawai (SD)</th>
+                  <th class="p-2.5 text-center">Tahap Persepsi</th>
+                  <th class="p-2.5 text-center">Min Lelaki</th>
+                  <th class="p-2.5 text-center">Min Perempuan</th>
+                </tr>
+              </thead>
+              <tbody id="calc-level2-body" class="divide-y divide-slate-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Qualitative Thematic Coding Notes -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-4">
+          <div class="border-b border-slate-200 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Analisis Kualitatif Tematik (Bahagian 2)</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">Pengekodan Tema &amp; Catatan Temu Bual Informan</h3>
+          </div>
+          <div id="tier2-thematic-notes" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <!-- Populated dynamically -->
+          </div>
+          <div>
+            <label for="tier2-student-notes" class="block text-xs font-bold text-slate-700 mb-1.5">Ruang Catatan Pengekodan Terbuka Pelajar (Open Coding):</label>
+            <textarea id="tier2-student-notes" rows="4" placeholder="Catatkan tema utama hasil temu bual dengan informan di sini (contoh: Tema 1 - Kekangan Kos Cetakan, Tema 2 - Masalah Kebolehbacaan Label)..." class="w-full rounded-xl bg-slate-50 border border-slate-300 p-3.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER 3 PANEL: Tahap 3 Lanjutan -->
+      <div id="tier-panel-3" class="hidden space-y-6">
+        <!-- 3A: Independent Samples T-Test -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">TAHAP 3A: STATISTIK INFERENSI</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Ujian-t Sampel Bebas (Independent Samples T-Test: Lelaki vs Perempuan)</h3>
+            </div>
+            <div class="flex items-center gap-2 no-print">
+              <label for="ttest-item-select" class="text-xs font-bold text-slate-600">Pilih Item / Skor:</label>
+              <select id="ttest-item-select" onchange="renderTier3Inferential()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-900">
+                <option value="overall">Purata Keseluruhan (B1–B6)</option>
+                <option value="0">Item B1 (Corporate Identity 1)</option>
+                <option value="1">Item B2 (Corporate Identity 2)</option>
+                <option value="2">Item B3 (Advertising 1)</option>
+                <option value="3">Item B4 (Advertising 2)</option>
+                <option value="4">Item B5 (Packaging 1)</option>
+                <option value="5">Item B6 (Packaging 2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ttest-results-container" class="space-y-4">
             <!-- Populated dynamically -->
           </div>
         </div>
-      </div>
 
-      <!-- Tahap 2: Min, Sisihan Piawai & Cross-Tabulation -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-5">
-        <div class="border-b border-slate-200 pb-3">
-          <span class="px-2.5 py-0.5 rounded-md bg-[#1E3A5F] text-white text-xs font-bold">TAHAP 2: PERTENGAHAN</span>
-          <h3 class="text-lg font-bold text-slate-900 mt-1">Analisis Skor Min, Sisihan Piawai (SD) &amp; Silang Jantina (Cross-Tab)</h3>
-        </div>
-
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-[#1E3A5F] text-white">
-                <th class="p-2.5">Kod</th>
-                <th class="p-2.5">Dimensi &amp; Item</th>
-                <th class="p-2.5 text-center">Skor Min</th>
-                <th class="p-2.5 text-center">Sisihan Piawai (SD)</th>
-                <th class="p-2.5 text-center">Tahap Persepsi</th>
-                <th class="p-2.5 text-center">Min Lelaki</th>
-                <th class="p-2.5 text-center">Min Perempuan</th>
-              </tr>
-            </thead>
-            <tbody id="calc-level2-body" class="divide-y divide-slate-200">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Auto-Generated Bahasa Melayu Report Template -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Penjana Draf Laporan Pelajar</span>
-            <h3 class="text-lg font-bold text-slate-900">Rumusan Interpretasi Data &amp; Triangulasi Automatik</h3>
+        <!-- 3B: Pearson Correlation (r) -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white text-xs font-bold">TAHAP 3B: UJIAN HUBUNGAN PEMBOLEH UBAH</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Korelasi Pearson (r) &amp; Pekali Penentuan (r²)</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <select id="corr-var-x" onchange="renderTier3Inferential()" class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-900">
+                <option value="0">Pemboleh Ubah X: B1 (CI 1)</option>
+                <option value="1">Pemboleh Ubah X: B2 (CI 2)</option>
+                <option value="2" selected>Pemboleh Ubah X: B3 (Advertising 1)</option>
+                <option value="3">Pemboleh Ubah X: B4 (Advertising 2)</option>
+                <option value="4">Pemboleh Ubah X: B5 (Packaging 1)</option>
+                <option value="5">Pemboleh Ubah X: B6 (Packaging 2)</option>
+              </select>
+              <span class="text-xs font-bold text-slate-500">vs</span>
+              <select id="corr-var-y" onchange="renderTier3Inferential()" class="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-900">
+                <option value="0">Pemboleh Ubah Y: B1 (CI 1)</option>
+                <option value="1">Pemboleh Ubah Y: B2 (CI 2)</option>
+                <option value="2">Pemboleh Ubah Y: B3 (Advertising 1)</option>
+                <option value="3">Pemboleh Ubah Y: B4 (Advertising 2)</option>
+                <option value="4" selected>Pemboleh Ubah Y: B5 (Packaging 1)</option>
+                <option value="5">Pemboleh Ubah Y: B6 (Packaging 2)</option>
+              </select>
+            </div>
           </div>
-          <button onclick="copyReportText()" class="no-print px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold transition">
-            Salin Teks Laporan
-          </button>
+
+          <div id="pearson-results-container" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
         </div>
-        <textarea id="auto-report-output" rows="7" readonly class="w-full rounded-xl bg-slate-50 border border-slate-300 p-4 text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none"></textarea>
+
+        <!-- 3C: Mixed-Methods Joint Display -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-700 text-white text-xs font-bold">TAHAP 3C: TRIANGULASI KAEDAH CAMPURAN</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Paparan Bersama Kaedah Campuran (Mixed-Methods Joint Display)</h3>
+            </div>
+            <button onclick="exportGroupCSV()" class="no-print px-3.5 py-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition">
+              Eksport CSV ke SPSS / JASP / Jamovi
+            </button>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="p-2.5 w-1/6">Dimensi Audit</th>
+                  <th class="p-2.5 w-1/4">Dapatan Kuantitatif (Min &amp; % Tidak Setuju)</th>
+                  <th class="p-2.5 w-1/3">Bukti Kualitatif (Petikan Informan &amp; Isu Visual)</th>
+                  <th class="p-2.5 w-1/4">Meta-Inferensi &amp; Strategi Intervensi</th>
+                </tr>
+              </thead>
+              <tbody id="joint-display-body" class="divide-y divide-slate-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -941,6 +1087,7 @@
     let appResponses = [];
     let adminPin = "1234";
     let activeCaseIndex = 0;
+    let activeCalcTier = 1;
     let unlockedScripts = {}; // Track per-case script unlock
 
     function initApp() {
@@ -975,33 +1122,33 @@
     function updateTotalRecordsBadge() {
       document.getElementById("total-records-count").textContent = appResponses.length;
     }
-
-    function showToast(msg, isError = false) {
-      const toast = document.getElementById("toast");
-      const icon = document.getElementById("toast-icon");
-      const msgEl = document.getElementById("toast-msg");
-      icon.textContent = isError ? "⚠" : "✓";
-      icon.className = isError ? "text-amber-400 font-bold text-lg" : "text-teal-400 font-bold text-lg";
-      msgEl.textContent = msg;
-      toast.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+      if (tabName === "kalkulator") {
+        renderCalculator();
+        switchCalcTier(activeCalcTier);
+      }
+      if (tabName === "kes") renderCaseDetail(activeCaseIndex);
     }
 
-    // =========================================================================
-    // 3. TAB NAVIGATION
-    // =========================================================================
-    function switchTab(tabName) {
-      const tabs = ["panduan", "kes", "borang", "kalkulator", "admin"];
-      tabs.forEach(t => {
-        document.getElementById(`view-${t}`).classList.add("hidden");
-        document.getElementById(`tab-${t}`).classList.remove("active");
-      });
-      document.getElementById(`view-${tabName}`).classList.remove("hidden");
-      document.getElementById(`tab-${tabName}`).classList.add("active");
+    function openCalculatorTier(tierNum) {
+      activeCalcTier = tierNum;
+      switchTab("kalkulator");
+    }
 
-      if (tabName === "kalkulator") renderCalculator();
-      if (tabName === "kes") renderCaseDetail(activeCaseIndex);
+    function switchCalcTier(tierNum) {
+      activeCalcTier = tierNum;
+      [1, 2, 3].forEach(t => {
+        const panel = document.getElementById(`tier-panel-${t}`);
+        const btn = document.getElementById(`tier-btn-${t}`);
+        if (panel) panel.classList.toggle("hidden", t !== tierNum);
+        if (btn) {
+          if (t === tierNum) {
+            btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-teal-700 text-white shadow transition";
+          } else {
+            btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+          }
+        }
+      });
+      if (tierNum === 3) renderTier3Inferential();
     }
 
     // =========================================================================
@@ -1387,6 +1534,15 @@
       showToast("Jawapan berjaya direkodkan ke dalam Kalkulator Analisis!");
     }
 
+    function loadSampleDataFromSurveyTab() {
+      const groupId = document.getElementById("survey-target-group").value;
+      document.getElementById("calc-group-select").value = groupId;
+      loadSampleDataForGroup();
+      openCalculatorTier(1);
+    }
+
+    // =========================================================================
+    // 8. DATA ANALYSIS CALCULATOR — LEVEL 1, LEVEL 2 & LEVEL 3 (TAB 4)
     // =========================================================================
     // 8. DATA ANALYSIS CALCULATOR — LEVEL 1 & LEVEL 2 (TAB 4)
     // =========================================================================
@@ -1451,6 +1607,24 @@
       const l1Body = document.getElementById("calc-level1-body");
       const barsContainer = document.getElementById("calc-visual-bars");
       const l2Body = document.getElementById("calc-level2-body");
+      const thematicNotes = document.getElementById("tier2-thematic-notes");
+
+      if (thematicNotes) {
+        thematicNotes.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-[#1E3A5F] block mb-1">Tema 1: Identiti Korporat (CI)</span>
+            <p class="text-slate-700 leading-relaxed">${c.flaws.ci}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-[#1E3A5F] block mb-1">Tema 2: Bahan Promosi (Advertising)</span>
+            <p class="text-slate-700 leading-relaxed">${c.flaws.adv}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="font-bold text-[#1E3A5F] block mb-1">Tema 3: Pembungkusan (Packaging)</span>
+            <p class="text-slate-700 leading-relaxed">${c.flaws.pkg}</p>
+          </div>
+        `;
+      }
 
       if (N === 0) {
         document.getElementById("kpi-critical-count").textContent = "0 / 6 Item";
@@ -1460,6 +1634,7 @@
         barsContainer.innerHTML = "";
         l2Body.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">Menunggu kemasukan data responden...</td></tr>`;
         document.getElementById("auto-report-output").value = "Sila kumpulkan data soal selidik terlebih dahulu untuk menjana rumusan laporan automatik.";
+        renderTier3Inferential();
         return;
       }
 
@@ -1570,6 +1745,216 @@
         `Dapatan kuantitatif ini selari dengan hasil temu bual bersama informan daripada ${c.partnerGroup}, yang mengesahkan wujudnya kekangan pada reka bentuk semasa terutamanya dari segi: (i) ${c.flaws.ci} (ii) ${c.flaws.adv} dan (iii) ${c.flaws.pkg} Oleh itu, cadangan reka bentuk semula (redesign) akan memfokuskan kepada pemodenan identiti korporat, penyusunan semula hierarki tipografi promosi, serta penambahbaikan fungsi pembungkusan.`;
 
       document.getElementById("auto-report-output").value = reportText;
+      renderTier3Inferential();
+    }
+
+    // Statistical Helper: Two-tailed p-value approximation for Student's t-distribution
+    function approxTwoTailedPValue(tAbs, df) {
+      if (df <= 0 || isNaN(tAbs)) return 1.0;
+      const x = df / (df + tAbs * tAbs);
+      // Regularized incomplete beta function approximation via continued fraction
+      function betacf(a, b, xVal) {
+        const MAXIT = 100;
+        const EPS = 3e-7;
+        const FPMIN = 1e-30;
+        let qab = a + b, qap = a + 1, qam = a - 1;
+        let c = 1, d = 1 - qab * xVal / qap;
+        if (Math.abs(d) < FPMIN) d = FPMIN;
+        d = 1 / d;
+        let h = d;
+        for (let m = 1; m <= MAXIT; m++) {
+          let m2 = 2 * m;
+          let aa = m * (b - m) * xVal / ((qam + m2) * (a + m2));
+          d = 1 + aa * d;
+          if (Math.abs(d) < FPMIN) d = FPMIN;
+          c = 1 + aa / c;
+          if (Math.abs(c) < FPMIN) c = FPMIN;
+          d = 1 / d;
+          h *= d * c;
+          aa = -(a + m) * (qab + m) * xVal / ((a + m2) * (qap + m2));
+          d = 1 + aa * d;
+          if (Math.abs(d) < FPMIN) d = FPMIN;
+          c = 1 + aa / c;
+          if (Math.abs(c) < FPMIN) c = FPMIN;
+          d = 1 / d;
+          let del = d * c;
+          h *= del;
+          if (Math.abs(del - 1.0) < EPS) break;
+        }
+        return h;
+      }
+      function logGamma(z) {
+        const cof = [76.18009172947146, -86.50532032941677, 24.01409824083091,
+          -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+        let xTmp = z, y = z, tmp = xTmp + 5.5;
+        tmp -= (xTmp + 0.5) * Math.log(tmp);
+        let ser = 1.000000000190015;
+        for (let j = 0; j < 6; j++) ser += cof[j] / ++y;
+        return -tmp + Math.log(2.5066282746310005 * ser / xTmp);
+      }
+      const a = 0.5 * df, b = 0.5;
+      const bt = Math.exp(logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+      if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+      return 1.0 - bt * betacf(b, a, 1 - x) / b;
+    }
+
+    function renderTier3Inferential() {
+      const groupId = document.getElementById("calc-group-select").value;
+      const c = appCases.find(item => item.id === groupId) || appCases[0];
+      if (!c) return;
+
+      const records = appResponses.filter(r => r.groupId === groupId);
+      const ttestContainer = document.getElementById("ttest-results-container");
+      const pearsonContainer = document.getElementById("pearson-results-container");
+      const jointBody = document.getElementById("joint-display-body");
+
+      if (records.length < 4) {
+        const emptyMsg = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Sekurang-kurangnya <strong>4 orang responden</strong> (termasuk Lelaki dan Perempuan) diperlukan untuk menjalankan ujian statistik inferensi. Sila klik <strong>"+ Muat Data Contoh (15 Responden)"</strong> di atas untuk menguji pengiraan Tahap 3.</div>`;
+        ttestContainer.innerHTML = emptyMsg;
+        pearsonContainer.innerHTML = emptyMsg;
+        jointBody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-slate-500">Menunggu data responden untuk paparan triangulasi...</td></tr>`;
+        return;
+      }
+
+      // 1. Independent Samples T-Test (Lelaki vs Perempuan)
+      const selectedTarget = document.getElementById("ttest-item-select").value;
+      const getVal = (rec) => {
+        if (selectedTarget === "overall") {
+          return rec.scores.reduce((a, b) => a + b, 0) / rec.scores.length;
+        }
+        return rec.scores[parseInt(selectedTarget, 10)];
+      };
+
+      const maleVals = records.filter(r => r.gender === "Lelaki").map(getVal);
+      const femaleVals = records.filter(r => r.gender === "Perempuan").map(getVal);
+
+      if (maleVals.length < 2 || femaleVals.length < 2) {
+        ttestContainer.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Ujian-t memerlukan sekurang-kurangnya 2 responden Lelaki dan 2 responden Perempuan.</div>`;
+      } else {
+        const n1 = maleVals.length, n2 = femaleVals.length;
+        const m1 = maleVals.reduce((a, b) => a + b, 0) / n1;
+        const m2 = femaleVals.reduce((a, b) => a + b, 0) / n2;
+        const v1 = maleVals.reduce((acc, v) => acc + Math.pow(v - m1, 2), 0) / (n1 - 1);
+        const v2 = femaleVals.reduce((acc, v) => acc + Math.pow(v - m2, 2), 0) / (n2 - 1);
+        const sd1 = Math.sqrt(v1), sd2 = Math.sqrt(v2);
+
+        const pooledVar = (((n1 - 1) * v1) + ((n2 - 1) * v2)) / (n1 + n2 - 2);
+        const se = Math.sqrt(pooledVar * (1 / n1 + 1 / n2));
+        const tVal = se > 0 ? (m1 - m2) / se : 0;
+        const df = n1 + n2 - 2;
+        const pVal = approxTwoTailedPValue(Math.abs(tVal), df);
+        const isSig = pVal < 0.05;
+
+        ttestContainer.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Kumpulan Lelaki (n = ${n1})</span>
+              <strong class="text-base text-slate-900">Min = ${m1.toFixed(2)}</strong>
+              <span class="text-slate-500 block">SD = ${sd1.toFixed(2)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Kumpulan Perempuan (n = ${n2})</span>
+              <strong class="text-base text-slate-900">Min = ${m2.toFixed(2)}</strong>
+              <span class="text-slate-500 block">SD = ${sd2.toFixed(2)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block">Statistik Ujian-t</span>
+              <strong class="text-base text-[#1E3A5F]">t(${df}) = ${tVal.toFixed(3)}</strong>
+              <span class="text-slate-600 block font-semibold">Nilai-p = ${pVal.toFixed(3)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl ${isSig ? "bg-rose-50 border-rose-300" : "bg-teal-50 border-teal-300"} border">
+              <span class="text-slate-600 block font-semibold">Keputusan Hipotesis (α = 0.05)</span>
+              <strong class="text-sm ${isSig ? "text-rose-800" : "text-teal-800"} block mt-0.5">
+                ${isSig ? "SIGNIFIKAN (Tolak H₀)" : "TIDAK SIGNIFIKAN (Gagal Tolak H₀)"}
+              </strong>
+              <span class="text-[11px] text-slate-600 block mt-1">
+                ${isSig ? "Terdapat perbezaan persepsi ketara antara jantina." : "Persepsi lelaki dan perempuan adalah selaras."}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Pearson Correlation (r)
+      const idxX = parseInt(document.getElementById("corr-var-x").value, 10);
+      const idxY = parseInt(document.getElementById("corr-var-y").value, 10);
+      const xs = records.map(r => r.scores[idxX]);
+      const ys = records.map(r => r.scores[idxY]);
+      const n = records.length;
+      const meanX = xs.reduce((a, b) => a + b, 0) / n;
+      const meanY = ys.reduce((a, b) => a + b, 0) / n;
+
+      let num = 0, denX = 0, denY = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = xs[i] - meanX;
+        const dy = ys[i] - meanY;
+        num += dx * dy;
+        denX += dx * dx;
+        denY += dy * dy;
+      }
+      const rVal = (denX > 0 && denY > 0) ? num / Math.sqrt(denX * denY) : 0;
+      const rSq = rVal * rVal;
+      const absR = Math.abs(rVal);
+      let strength = "Sangat Lemah / Tiada Hubungan";
+      if (absR >= 0.70) strength = "Hubungan Kuat";
+      else if (absR >= 0.40) strength = "Hubungan Sederhana";
+      else if (absR >= 0.20) strength = "Hubungan Lemah";
+
+      const direction = rVal >= 0 ? "Positif" : "Negatif";
+
+      pearsonContainer.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-slate-500 block">Pekali Korelasi Pearson (r)</span>
+            <strong class="text-xl text-[#1E3A5F]">r = ${rVal.toFixed(3)}</strong>
+            <span class="text-slate-600 block mt-0.5">Arah Hubungan: <strong>${direction}</strong></span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-slate-500 block">Pekali Penentuan (r²)</span>
+            <strong class="text-xl text-teal-700">r² = ${rSq.toFixed(3)} (${(rSq * 100).toFixed(1)}%)</strong>
+            <span class="text-slate-600 block mt-0.5">Varians dikongsi antara B${idxX + 1} &amp; B${idxY + 1}</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200">
+            <span class="text-teal-900 font-bold block">Interpretasi Statistik</span>
+            <strong class="text-sm text-teal-800 block mt-0.5">${strength} (${direction})</strong>
+            <p class="text-[11px] text-slate-700 mt-1">
+              Peningkatan kualiti pada <strong>B${idxX + 1}</strong> mempunyai perkaitan ${strength.toLowerCase()} dengan skor <strong>B${idxY + 1}</strong>.
+            </p>
+          </div>
+        </div>
+      `;
+
+      // 3. Mixed-Methods Joint Display (3 Dimensions: CI, Advertising, Packaging)
+      const calcDim = (i1, i2) => {
+        const s = records.flatMap(r => [r.scores[i1], r.scores[i2]]);
+        const m = (s.reduce((a, b) => a + b, 0) / s.length).toFixed(2);
+        const neg = ((s.filter(v => v <= 2).length / s.length) * 100).toFixed(1);
+        return { mean: m, negPct: neg };
+      };
+      const dimCI = calcDim(0, 1);
+      const dimAdv = calcDim(2, 3);
+      const dimPkg = calcDim(4, 5);
+
+      jointBody.innerHTML = `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-bold text-[#1E3A5F]">1. Corporate Identity (B1–B2)</td>
+          <td class="p-2.5">Skor Min: <strong>${dimCI.mean}</strong><br>Tidak Setuju: <span class="text-rose-700 font-bold">${dimCI.negPct}%</span></td>
+          <td class="p-2.5 text-slate-700">${c.flaws.ci}</td>
+          <td class="p-2.5 text-slate-800"><strong>Konvergen (Selari):</strong> Data kuantitatif mengesahkan keperluan pemodenan logo dan kebolehbacaan skala kecil.</td>
+        </tr>
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-bold text-[#1E3A5F]">2. Advertising (B3–B4)</td>
+          <td class="p-2.5">Skor Min: <strong>${dimAdv.mean}</strong><br>Tidak Setuju: <span class="text-rose-700 font-bold">${dimAdv.negPct}%</span></td>
+          <td class="p-2.5 text-slate-700">${c.flaws.adv}</td>
+          <td class="p-2.5 text-slate-800"><strong>Konvergen (Selari):</strong> Reka letak poster perlu distruktur semula menggunakan grid visual dan hierarki mesej jelas.</td>
+        </tr>
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-bold text-[#1E3A5F]">3. Packaging (B5–B6)</td>
+          <td class="p-2.5">Skor Min: <strong>${dimPkg.mean}</strong><br>Tidak Setuju: <span class="text-rose-700 font-bold">${dimPkg.negPct}%</span></td>
+          <td class="p-2.5 text-slate-700">${c.flaws.pkg}</td>
+          <td class="p-2.5 text-slate-800"><strong>Konvergen (Selari):</strong> Penambahbaikan material dan susun atur label diperlukan bagi meningkatkan kepercayaan pembeli.</td>
+        </tr>
+      `;
     }
 
     function copyReportText() {
